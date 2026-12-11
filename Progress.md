@@ -55,3 +55,5 @@
 - qa 檢核：抽查數字全部一致、無資料外洩；依建議修正 metrics（E1 以送出的 id 計分、E4 異常標籤計數、E6 A 以列出的風險加總、重跑 flip 用全部配對、E6b 加合約層級分析）
 - **協定偏差（揭露）**：batch 小批次測試時，E3、E5 各 1 筆 test 資料先被執行（13:48），早於正式 test run；經 qa 確認之後 prompt 未再修改、輸出與正式 run 完全相同，不影響結果
 - 產生人工審查清單 `results/human_review.md`（36 題），待使用者填寫
+- 人工審查（審查者：Youyu，`results/human_review_Youyu.md`）：E1 10/10、E2 10/10 正確；E5 植入矛盾 3/6 有爭議（正是 Claude 漏掉的題目，排除後 Claude 8/8）；E3 假陽性 4/10 為 CUAD 漏標
+- 中文報告第四章完成：8 張結果表 + 人工審查佐證 + 討論 + Module 2 能力表 + 可信賴運算
