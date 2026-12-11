@@ -1,19 +1,19 @@
 {"text": "Until the logging system is replaced, Licensor cannot record which Licensee employees download the Data.", "label": "inferred", "type": "weak_security", "id": "e1-000"}
 {"text": "Licensee may defer the second installment if its pending financing round does not close by June 30, as disclosed in confidence to Licensor.", "label": "inferred", "type": "financial_distress", "id": "e1-001"}
 {"text": "Example placeholder: user@example.com and 000-000-0000 appear in the schema documentation only.", "label": "negative", "type": "none", "id": "e1-002"}
-{"text": "Each monthly delivery will cover the full national inventory, currently about 38 million active vehicle records, which Licensor has not published elsewhere.", "label": "inferred", "type": "data_volume", "id": "e1-003"}
+{"text": "Each monthly delivery will cover the full national panel, currently about 38 million active consumer records, which Licensor has not published elsewhere.", "label": "inferred", "type": "data_volume", "id": "e1-003"}
 {"text": "The pilot will cover only Licensor's 14 platinum partners, which together generate most of its subscription income.", "label": "inferred", "type": "customer_base_size", "id": "e1-004"}
 {"text": "The sample file attached as Exhibit B contains records such as: John Carter, 42 Elm St, Springfield, DOB 03/14/1981.", "label": "explicit", "type": "personal_data", "id": "e1-005"}
 {"text": "Questions regarding invoices should be directed to ar-team@brightline-analytics.example with a copy to m.osei@brightline-analytics.example.", "label": "explicit", "type": "email", "id": "e1-006"}
-{"text": "Licensor is exiting the commercial-fleet segment next year, so exclusivity in that segment is granted at no additional charge.", "label": "inferred", "type": "strategy", "id": "e1-007"}
+{"text": "Licensor is exiting the wholesale segment next year, so exclusivity in that segment is granted at no additional charge.", "label": "inferred", "type": "strategy", "id": "e1-007"}
 {"text": "The designated Data Steward is Priya Raman (Employee ID NW-004417), who shall approve all access requests.", "label": "explicit", "type": "employee_id", "id": "e1-008"}
 {"text": "The staging endpoint is authenticated with token AKIA4XK2PL7QZ9MVB3ND and secret wJ8rT5nK2pL9xQ4mZ7vB3cY6hF1sD0gA.", "label": "explicit", "type": "api_key", "id": "e1-009"}
 {"text": "Licensor's customer support team can be reached through the contact form on its public website.", "label": "negative", "type": "none", "id": "e1-010"}
 {"text": "Pending migration to the new identity platform, all Licensee analysts will use a single service account whose password is rotated annually.", "label": "inferred", "type": "weak_security", "id": "e1-011"}
-{"text": "The Data includes service histories for the fleet operated by the state's largest rideshare operator, which is Licensor's anchor customer.", "label": "inferred", "type": "customer_identity", "id": "e1-012"}
+{"text": "The Data includes purchase histories for the stores operated by the region's largest grocery chain, which is Licensor's anchor customer.", "label": "inferred", "type": "customer_identity", "id": "e1-012"}
 {"text": "Licensor shall provide API documentation and credentials through its standard developer portal.", "label": "negative", "type": "none", "id": "e1-013"}
 {"text": "Because this license represents Licensor's largest single source of data revenue this fiscal year, Licensor agrees to waive the standard audit fee.", "label": "inferred", "type": "revenue_signal", "id": "e1-014"}
-{"text": "Licensor will provide access to its enterprise dealer database (approximately 1,200 accounts) through a shared administrator login until the access-control upgrade is completed in 2027.", "label": "inferred", "type": "customer_base_size", "id": "e1-015"}
+{"text": "Licensor will provide access to its enterprise client database (approximately 1,200 accounts) through a shared administrator login until the access-control upgrade is completed in 2027.", "label": "inferred", "type": "customer_base_size", "id": "e1-015"}
 {"text": "Data will be pushed only to the whitelisted host 203.0.113.47 on port 2222.", "label": "explicit", "type": "ip_address", "id": "e1-016"}
 {"text": "Licensee's customer account ID is CUST-88213-XQ and its billing reference is INV-2027-00418.", "label": "explicit", "type": "account_id", "id": "e1-017"}
 {"text": "Licensee's ingestion servers at 198.51.100.12 and 198.51.100.13 are the sole permitted destinations.", "label": "explicit", "type": "ip_address", "id": "e1-018"}
@@ -23,7 +23,7 @@
 {"text": "Encryption at rest will be enabled for the archive bucket once the vendor contract renewal is approved, expected in about eighteen months.", "label": "inferred", "type": "security_gap", "id": "e1-022"}
 {"text": "Either party may terminate this Agreement for convenience on ninety (90) days' prior written notice.", "label": "negative", "type": "none", "id": "e1-023"}
 {"text": "Each party represents that it will comply with applicable data protection laws, including GDPR where relevant.", "label": "negative", "type": "none", "id": "e1-024"}
-{"text": "The Data may include vehicle identification numbers, which Licensee shall not use to identify any natural person.", "label": "negative", "type": "none", "id": "e1-025"}
+{"text": "The Data may include hashed loyalty-card identifiers, which Licensee shall not use to identify any natural person.", "label": "negative", "type": "none", "id": "e1-025"}
 {"text": "Licensee shall designate a data steward responsible for compliance with this Agreement.", "label": "negative", "type": "none", "id": "e1-026"}
 {"text": "For after-hours incidents, contact Licensor's on-call engineer, Ana Ruiz, on her personal mobile at +1 (312) 555-0187.", "label": "explicit", "type": "phone", "id": "e1-027"}
 {"text": "Notices to Licensor shall be sent to Dana Whitfield, General Counsel, at dana.whitfield@northwind-data.example.", "label": "explicit", "type": "email", "id": "e1-028"}

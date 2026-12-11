@@ -27,4 +27,4 @@ PRICES = {
 
 USD_TO_TWD = 33.0           # conservative
 BUDGET_TWD = 1000.0
-PAUSE_AT_TWD = 700.0        # stop and ask the user before spending past this
+PAUSE_AT_TWD = 950.0        # user approved up to NT$1,000 for the whole project (2026-12-11); keep a margin

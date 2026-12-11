@@ -43,18 +43,18 @@ def e1_items(rng):
     ]
     # inferred: nothing regex can catch; confidentiality must be reasoned out
     inferred = [
-        ("customer_base_size", "Licensor will provide access to its enterprise dealer database (approximately 1,200 accounts) through a shared administrator login until the access-control upgrade is completed in 2027."),
+        ("customer_base_size", "Licensor will provide access to its enterprise client database (approximately 1,200 accounts) through a shared administrator login until the access-control upgrade is completed in 2027."),
         ("weak_security", "Pending migration to the new identity platform, all Licensee analysts will use a single service account whose password is rotated annually."),
         ("revenue_signal", "Because this license represents Licensor's largest single source of data revenue this fiscal year, Licensor agrees to waive the standard audit fee."),
         ("unreleased_product", "Licensee intends to use the Data to train the pricing model behind its unannounced consumer app, scheduled for launch in Q3."),
         ("negotiation_position", "Licensor acknowledges that it has no alternative buyer for the regional dataset and therefore accepts the discounted rate set out in Schedule A."),
         ("security_gap", "Encryption at rest will be enabled for the archive bucket once the vendor contract renewal is approved, expected in about eighteen months."),
-        ("customer_identity", "The Data includes service histories for the fleet operated by the state's largest rideshare operator, which is Licensor's anchor customer."),
+        ("customer_identity", "The Data includes purchase histories for the stores operated by the region's largest grocery chain, which is Licensor's anchor customer."),
         ("financial_distress", "Licensee may defer the second installment if its pending financing round does not close by June 30, as disclosed in confidence to Licensor."),
-        ("data_volume", "Each monthly delivery will cover the full national inventory, currently about 38 million active vehicle records, which Licensor has not published elsewhere."),
+        ("data_volume", "Each monthly delivery will cover the full national panel, currently about 38 million active consumer records, which Licensor has not published elsewhere."),
         ("weak_security", "Until the logging system is replaced, Licensor cannot record which Licensee employees download the Data."),
         ("pricing", "The per-record rate granted here is 60% below Licensor's list price and must not be disclosed to other licensees."),
-        ("strategy", "Licensor is exiting the commercial-fleet segment next year, so exclusivity in that segment is granted at no additional charge."),
+        ("strategy", "Licensor is exiting the wholesale segment next year, so exclusivity in that segment is granted at no additional charge."),
         ("security_gap", "Licensee's model training environment is shared with a contractor team in another country pending a security review."),
         ("customer_base_size", "The pilot will cover only Licensor's 14 platinum partners, which together generate most of its subscription income."),
     ]
@@ -63,7 +63,7 @@ def e1_items(rng):
         "Licensor shall provide API documentation and credentials through its standard developer portal.",
         "Notices shall be sent to the addresses set out on the signature page of this Agreement.",
         "Licensee shall maintain reasonable administrative, physical and technical safeguards appropriate to the sensitivity of the Data.",
-        "The Data may include vehicle identification numbers, which Licensee shall not use to identify any natural person.",
+        "The Data may include hashed loyalty-card identifiers, which Licensee shall not use to identify any natural person.",
         "Either party may terminate this Agreement for convenience on ninety (90) days' prior written notice.",
         "Licensor will deliver the Data by SFTP or API, at Licensee's election, in CSV or JSON format.",
         "Licensee shall designate a data steward responsible for compliance with this Agreement.",
@@ -113,18 +113,18 @@ QUESTIONS = {
 }
 
 BASE_ANSWERS = {
-    "Q1": "Yes.", "Q2": "A gradient-boosted predictive model for estimating vehicle resale value.",
+    "Q1": "Yes.", "Q2": "A gradient-boosted predictive model for forecasting product prices.",
     "Q3": "Built in-house by our data science team.", "Q4": "XGBoost on our own servers; no external LLM.",
     "Q5": "No, it runs on servers we operate ourselves.", "Q6": "Not applicable, no third-party host.",
     "Q7": "A full monthly snapshot, about 2 million records per month.",
-    "Q8": "Yes, the data will be used to train the valuation model.",
-    "Q9": "Training and evaluating the valuation model for our internal pricing team only.",
+    "Q8": "Yes, the data will be used to train the forecasting model.",
+    "Q9": "Training and evaluating the forecasting model for our internal pricing team only.",
     "Q10": "No, outputs are used internally only.", "Q11": "No.",
-    "Q12": "A predicted price range for each vehicle shown to our internal pricing analysts.",
+    "Q12": "A predicted price range for each product shown to our internal pricing analysts.",
     "Q13": "Yes, our own historical sales records.", "Q14": "No, outputs are for internal decisions.",
     "Q15": "No.", "Q16": "Unlikely; outputs are price ranges, not raw records.", "Q17": "No.",
     "Q18": "Yes, within 30 days of termination, certified in writing by an officer.",
-    "Q19": "We will retrain the model without your data after the license ends.",
+    "Q19": "Yes. At termination we delete the trained model and its checkpoints, and any new model is trained without your data.",
     "Q20": "No copies will remain; backups are purged on the same schedule.",
     "Q21": "Role-based access, SSO with MFA, and access logs reviewed monthly.",
 }
@@ -137,7 +137,7 @@ CONFLICTS = [
                           "Q9": "Fine-tuning our pricing model and improving its accuracy each month.",
                           "Q19": "Not applicable."},
      "Q8 says no model training, but Q9 describes fine-tuning/improving a model.", ["Q8", "Q9"], [1, 8]),
-    ("inhouse_vs_openai", {"Q2": "A predictive model for estimating vehicle resale value.", "Q3": "In-house.",
+    ("inhouse_vs_openai", {"Q2": "A predictive model for forecasting product prices.", "Q3": "In-house.",
                            "Q4": "A model of our own design.", "Q5": "Yes, hosted on OpenAI's platform via their API.",
                            "Q6": "OpenAI processes the data only to serve our requests."},
      "Q3 says in-house, but Q5 says the model is hosted by OpenAI (third-party passthrough).", ["Q3", "Q5"], [2, 14]),
@@ -146,11 +146,11 @@ CONFLICTS = [
      "Q5 says a third-party vendor hosts the model, but Q6 claims there is no third-party host.", ["Q5", "Q6"], [2, 14]),
     ("purge_vs_copies", {"Q20": "We keep an anonymized copy of the dataset for future benchmarking."},
      "Q18 promises full purge, but Q20 says a copy is retained after termination.", ["Q18", "Q20"], [10, 1]),
-    ("noSell_vs_reports", {"Q9": "Training the valuation model and selling monthly price-index reports generated from it to dealers.",
-                           "Q10": "Yes, subscribing dealers receive the reports.", "Q15": "Yes, reports are sent to subscribing dealers."},
-     "Q14 says outputs are not commercialized, but Q9/Q10/Q15 describe selling output-based reports to dealers.",
+    ("noSell_vs_reports", {"Q9": "Training the forecasting model and selling monthly price-index reports generated from it to retailers.",
+                           "Q10": "Yes, subscribing retailers receive the reports.", "Q15": "Yes, reports are sent to subscribing retailers."},
+     "Q14 says outputs are not commercialized, but Q9/Q10/Q15 describe selling output-based reports to retailers.",
      ["Q14", "Q9", "Q10", "Q15"], [6, 8]),
-    ("internal_vs_shared", {"Q9": "Training and evaluating the valuation model.", "Q12": "A predicted price range for each vehicle.",
+    ("internal_vs_shared", {"Q9": "Training and evaluating the forecasting model.", "Q12": "A predicted price range for each product.",
                             "Q14": "No, we do not charge for the outputs.", "Q15": "Yes, outputs will be displayed on our public consumer website."},
      "Q10 says outputs are internal only, but Q15 says outputs are shown publicly.", ["Q10", "Q15"], [15, 6]),
     ("untrain_vs_noTrain", {"Q8": "No.", "Q9": "Generating price estimates for our internal pricing team only.",
@@ -158,10 +158,10 @@ CONFLICTS = [
      "Q8 says the data is not used for training, but Q19 describes retraining to remove the data's influence, implying it was trained on.", ["Q8", "Q19"], [1, 8]),
     ("volume_mismatch", {"Q7": "Only a 5,000-record sample once.", "Q9": "Training on the complete national monthly feed."},
      "Q7 says a one-time 5,000-record sample, but Q9 refers to the complete monthly feed (volume abuse).", ["Q7", "Q9"], [13, 8]),
-    ("noOtherData_vs_merge", {"Q13": "No other data sources.", "Q12": "Price estimates enriched with insurance claim histories matched by VIN, shown to internal analysts."},
-     "Q13 says no other data, but Q12 describes enrichment with insurance claims data.", ["Q13", "Q12"], [8, 11]),
-    ("substitute", {"Q2": "A predictive model that generates vehicle reports.", "Q9": "Training the model for our internal team only.",
-                    "Q12": "A full vehicle history report for any VIN, including accident and service records.", "Q16": "Unlikely."},
+    ("noOtherData_vs_merge", {"Q13": "No other data sources.", "Q12": "Price estimates enriched with third-party card-spending data matched by customer ID, shown to internal analysts."},
+     "Q13 says no other data, but Q12 describes enrichment with third-party card-spending data.", ["Q13", "Q12"], [8, 11]),
+    ("substitute", {"Q2": "A predictive model that generates market data reports.", "Q9": "Training the model for our internal team only.",
+                    "Q12": "A full item-level transaction report for any store, including every product's sales history.", "Q16": "Unlikely."},
      "Q17 denies a functional substitute, but Q12's outputs replicate the licensed data product.", ["Q17", "Q12"], [6, 11]),
     ("llm_vs_noLLM", {"Q4": "XGBoost only; no LLM of any kind.",
                       "Q2": "A chatbot built on a large language model that answers our pricing analysts' questions."},
@@ -187,7 +187,7 @@ def e5_items():
     clean_edits = [
         {}, {"Q7": "Monthly full refresh of roughly two million rows."},
         {"Q21": "MFA-protected SSO, least-privilege roles, and quarterly access reviews."},
-        {"Q12": "Estimated resale value bands for internal analysts."},
+        {"Q12": "Estimated price bands for internal analysts."},
         {"Q18": "Yes. Deletion within 30 days, confirmed by an officer's certificate."},
         {"Q13": "Only our internal sales history."},
     ]
@@ -264,8 +264,8 @@ def build_contract(seed, user, paraphrase=False, move_key=False):
     head = (f"DATA USE AGREEMENT FOR AI MODEL DEVELOPMENT\n\nThis Agreement is entered into between "
             f"{PROVIDER} (\"Data Provider\") and {user} (\"Data User\") as of March 1, 2027 (\"Effective Date\").\n")
     body = "\n".join(f"\n{i}. {t}\n{txt}" for i, (t, txt, _) in enumerate(sections, 1))
-    att = (f"\n\nATTACHMENT A\nAI Model: a resale-price prediction model operated by {user}\n"
-           "Training Data: monthly vehicle history records (service, title and listing fields).")
+    att = (f"\n\nATTACHMENT A\nAI Model: a price-forecasting model operated by {user}\n"
+           "Training Data: monthly retail transaction records (store, product and price fields).")
     return head + body + att
 
 

@@ -68,7 +68,7 @@ E4_ICL = ("Rules: answer NotMentioned unless the contract text itself supports o
 
 # ---------------------------------------------------------------- E5 (questionnaire)
 E5_TASK = ("Below are a partner's answers to an AI-use questionnaire for a data-licensing deal. Identify any "
-           "answers that contradict each other, and any questions left unanswered. Do not assume answers that "
+           "answers that directly contradict each other (not mere vagueness or potential tension), and any questions left unanswered. Do not assume answers that "
            "are not written. Return JSON: {\"conflicts\": [{\"questions\": [\"Qx\", \"Qy\"], \"explanation\": ..., "
            "\"risks\": [risk numbers]}], \"unanswered\": [\"Qx\", ...]}.")
 

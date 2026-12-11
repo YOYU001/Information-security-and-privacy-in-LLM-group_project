@@ -118,8 +118,11 @@ def call(model: str, system: str, prompt: str, *, document: str = "",
     cost = _cost(cfg["id"], usage)
     out = {"text": text, "usage": usage, "cost_usd": cost, "stop_reason": stop,
            "model": cfg["id"], "effort": cfg["effort"], "latency_s": round(time.time() - t0, 2)}
+    out["complete"] = bool(text.strip()) and stop in ("end_turn", "completed")
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    # truncated / empty replies are still paid for and logged, but not cached, so a rerun retries them
+    target = path if out["complete"] else path.with_suffix(".bad.json")
+    target.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     _log_cost({"time": datetime.now().isoformat(timespec="seconds"), "model": cfg["id"],
                "tag": tag, **usage, "cost_usd": f"{cost:.6f}"})
     out["cached"] = False

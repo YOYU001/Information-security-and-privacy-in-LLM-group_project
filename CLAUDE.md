@@ -23,7 +23,7 @@ API keys are read from `.env` (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`) via python
 ## Hard constraints
 
 - **The GitHub repo is PUBLIC** (`YOYU001/Information-security-and-privacy-in-LLM-group_project`). Course PDFs/DOCX, `classmate_draft.md` and `.env` are gitignored and must stay that way. The risk register and data elements come from a teammate's real company. Anonymize them in anything committed: no company or product names, and no identifiable data-element names.
-- **API budget: ≤ NT$1,000 total across both models.** Every API call must be cached to disk and resumable, and must log token usage. Run a small pilot (about 5 samples) before any full batch, and stop to ask the user once spending nears NT$700. Use prompt caching when the same contract is sent repeatedly (ablations, E6 repeated runs).
+- **API budget: ≤ NT$1,000 total across both models.** Every API call must be cached to disk and resumable, and must log token usage. Run a small pilot (about 5 samples) before any full batch, and stop to ask the user once spending nears NT$950 (the user approved spending up to NT$1,000 for the whole project on 2026-12-11). Use prompt caching when the same contract is sent repeatedly (ablations, E6 repeated runs).
 - Few-shot examples must be excluded from test sets. All ablation settings and both models must use identical samples. Neither model accepts a fixed temperature 0 (gpt-6.2-sol requires omitting `temperature`; Opus 5.5 thinking is always on), so pin the reasoning effort and record it, and measure run-to-run variance instead.
 
 ## Session rules

@@ -146,20 +146,21 @@
 
 #### 補充：Data License Agreement 範本與 data enrichment
 - `Data License Agreement.pdf` 是公開的「Data Use Agreement for Open AI Model Development」註解範本，**不含 21 題問卷**；用作 E2/E6/E6b 合約的結構種子（條文為自寫、當事人全虛構）。
-- **Data enrichment（資料擴充）**：對方把授權資料與其他資料合併、交叉比對或衍生新欄位（例：以 VIN 串接保險理賠資料）。若合約未定義 enrichment、也未要求刪除 enriched data，對方即可合法保留衍生資料 → 對應風險 #1、#10、#11。
+- **Data enrichment（資料擴充）**：對方把授權資料與其他資料合併、交叉比對或衍生新欄位（例：以客戶 ID 串接第三方刷卡消費資料）。若合約未定義 enrichment、也未要求刪除 enriched data，對方即可合法保留衍生資料 → 對應風險 #1、#10、#11。
 
 #### 合成資料審查
 - 由 Claude 生成 → **agy (Antigravity CLI)** 與 **GitHub Copilot CLI** 審查 → 依審查修正：
   - E5 每份只保留 1 個植入矛盾（修掉 baseline 答案造成的額外矛盾），`noCommercial_vs_sell` 改為真正矛盾的 `noSell_vs_reports`
   - E6 有 4 組改寫曾改變法律語意（commercialize→sell、audit→inspect 等），已改回等義用語
   - E1 資安熱線改為具名個人電話
+  - 依使用者決定，合成資料領域改為通用的「零售交易資料」，避免公開 repo 透露組員公司的產業
 - 已知限制（報告中說明）：虛構值使用保留網域／號段（`.example`、555-01xx、RFC 5737 IP），與 placeholder 負例在形式上相近，標註依「上下文」而非格式。
 
 ---
 
 ## 2.6 預算與執行規範
 
-- **API 總預算 ≤ NT$1,000**（約 US$30，以 33 TWD/USD 計）；累計達 **NT$700 自動停止**並詢問使用者。
+- **API 總預算 ≤ NT$1,000**（約 US$30，以 33 TWD/USD 計）；使用者已核准整個專案在 NT$1,000 內；累計達 **NT$950 自動停止**（保留餘裕）。
 - 價格（USD / 1M tokens）：Opus 5.5 input 4、output 20、cache read 0.2、cache write 5；gpt-6.2-sol input 2、output 10、cached input 0.1。
 - 每次呼叫皆快取到 `data/cache/`（可中斷續跑、重跑不重複付費），用量寫入 `results/cost_log.csv`。
 - 同一份合約在多個設定下重複送出時使用 prompt caching。
@@ -190,7 +191,7 @@
 ## 決策紀錄（2026-12-11）
 - 模型：Claude Opus 5.5（`claude-opus-5-5`）vs. OpenAI `gpt-6.2-sol`，effort 皆固定 medium
 - 不訓練、不微調；本地 NIM/Nemotron 不做；E7 移除
-- 預算：≤ NT$1,000，NT$700 停下詢問
+- 預算：≤ NT$1,000（使用者核准整個專案在此範圍內），NT$950 自動暫停
 - 公司資料一律匿名化（repo 為公開）
 - RAG 檢索合約片段；風險清單直接放 prompt
 - 切分：固定 dev / locked test（不用 5-fold）
