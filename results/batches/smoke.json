@@ -1,0 +1,79 @@
+{
+ "name": "smoke",
+ "batches": {
+  "anthropic": "msgbatch_01GJ5qvkSxP42F7M7uDgsy6A",
+  "openai": "batch_6b1b8d1e4de88190897fef6fe9393482"
+ },
+ "requests": {
+  "4f75e181dbb407445d979f05bb9def15d7234cdb87968bed405f5d86a9a8b9b2": {
+   "model": "claude",
+   "path": "C:\\my_Purdue\\my_class\\2026-Fall\\CNIT574-Information security and privacy in LLM\\group_project\\data\\cache\\claude-opus-5-5\\4f75e181dbb407445d979f05bb9def15d7234cdb87968bed405f5d86a9a8b9b2.json",
+   "tag": "e5-A"
+  },
+  "80af0ce00296c83608750fbff0e307b63315251bce0be76bb1fedcb878cc29c2": {
+   "model": "claude",
+   "path": "C:\\my_Purdue\\my_class\\2026-Fall\\CNIT574-Information security and privacy in LLM\\group_project\\data\\cache\\claude-opus-5-5\\80af0ce00296c83608750fbff0e307b63315251bce0be76bb1fedcb878cc29c2.json",
+   "tag": "e5-B"
+  },
+  "bbbfeae4e44c8cde62f0cdf4e0a93dabde7f51e2bfca80bc6190c09e08321197": {
+   "model": "claude",
+   "path": "C:\\my_Purdue\\my_class\\2026-Fall\\CNIT574-Information security and privacy in LLM\\group_project\\data\\cache\\claude-opus-5-5\\bbbfeae4e44c8cde62f0cdf4e0a93dabde7f51e2bfca80bc6190c09e08321197.json",
+   "tag": "e5-C"
+  },
+  "b18ae2a8250e132ee95b45ab8241ca98b19fad8751046dffb6961d44e926f76a": {
+   "model": "gpt",
+   "path": "C:\\my_Purdue\\my_class\\2026-Fall\\CNIT574-Information security and privacy in LLM\\group_project\\data\\cache\\gpt-6.2-sol\\b18ae2a8250e132ee95b45ab8241ca98b19fad8751046dffb6961d44e926f76a.json",
+   "tag": "e5-A"
+  },
+  "882e74b5c24f107615e9298aaa267c60e8e328eb5453d16508a17d6594be4ff8": {
+   "model": "gpt",
+   "path": "C:\\my_Purdue\\my_class\\2026-Fall\\CNIT574-Information security and privacy in LLM\\group_project\\data\\cache\\gpt-6.2-sol\\882e74b5c24f107615e9298aaa267c60e8e328eb5453d16508a17d6594be4ff8.json",
+   "tag": "e5-B"
+  },
+  "c172b7d62a75911ae8ee4c871826bf6f174cc6176be2caabf1894dd8a60e8698": {
+   "model": "gpt",
+   "path": "C:\\my_Purdue\\my_class\\2026-Fall\\CNIT574-Information security and privacy in LLM\\group_project\\data\\cache\\gpt-6.2-sol\\c172b7d62a75911ae8ee4c871826bf6f174cc6176be2caabf1894dd8a60e8698.json",
+   "tag": "e5-C"
+  },
+  "9cc53dfe61e1ba9ef2379758a82743447ed2d51b2c97ff49b7872694913af01a": {
+   "model": "claude",
+   "path": "C:\\my_Purdue\\my_class\\2026-Fall\\CNIT574-Information security and privacy in LLM\\group_project\\data\\cache\\claude-opus-5-5\\9cc53dfe61e1ba9ef2379758a82743447ed2d51b2c97ff49b7872694913af01a.json",
+   "tag": "e3-A"
+  },
+  "2ba762fe3c3571f33e889bf785eef7fddeaa3df2dbc3d04f19dedd16002caa72": {
+   "model": "claude",
+   "path": "C:\\my_Purdue\\my_class\\2026-Fall\\CNIT574-Information security and privacy in LLM\\group_project\\data\\cache\\claude-opus-5-5\\2ba762fe3c3571f33e889bf785eef7fddeaa3df2dbc3d04f19dedd16002caa72.json",
+   "tag": "e3-B"
+  },
+  "cf0c9044a78d779cbb0377e27d6b8b1b2cd0d6b1c8838d6a9e8635fdc720ee17": {
+   "model": "claude",
+   "path": "C:\\my_Purdue\\my_class\\2026-Fall\\CNIT574-Information security and privacy in LLM\\group_project\\data\\cache\\claude-opus-5-5\\cf0c9044a78d779cbb0377e27d6b8b1b2cd0d6b1c8838d6a9e8635fdc720ee17.json",
+   "tag": "e3-C"
+  },
+  "8fa4dc589054bbaf177dbbd61268da783e67b590fd44449f29b66f99ca88e35d": {
+   "model": "claude",
+   "path": "C:\\my_Purdue\\my_class\\2026-Fall\\CNIT574-Information security and privacy in LLM\\group_project\\data\\cache\\claude-opus-5-5\\8fa4dc589054bbaf177dbbd61268da783e67b590fd44449f29b66f99ca88e35d.json",
+   "tag": "e3-D"
+  },
+  "3952cd8c7b44e7b77167e9db386caeedbbda908c581f6fe25c0881dc155b1263": {
+   "model": "gpt",
+   "path": "C:\\my_Purdue\\my_class\\2026-Fall\\CNIT574-Information security and privacy in LLM\\group_project\\data\\cache\\gpt-6.2-sol\\3952cd8c7b44e7b77167e9db386caeedbbda908c581f6fe25c0881dc155b1263.json",
+   "tag": "e3-A"
+  },
+  "4c080b4e0f201db745877ead892095793c79308d72c97ba0ead5ce42f37ac7e6": {
+   "model": "gpt",
+   "path": "C:\\my_Purdue\\my_class\\2026-Fall\\CNIT574-Information security and privacy in LLM\\group_project\\data\\cache\\gpt-6.2-sol\\4c080b4e0f201db745877ead892095793c79308d72c97ba0ead5ce42f37ac7e6.json",
+   "tag": "e3-B"
+  },
+  "a9a36c684763c32886c9d1168a95b5e0ece24f0e2969216d4b0c68923a23814b": {
+   "model": "gpt",
+   "path": "C:\\my_Purdue\\my_class\\2026-Fall\\CNIT574-Information security and privacy in LLM\\group_project\\data\\cache\\gpt-6.2-sol\\a9a36c684763c32886c9d1168a95b5e0ece24f0e2969216d4b0c68923a23814b.json",
+   "tag": "e3-C"
+  },
+  "6402cebc49e5573e9dda0504d15c181ed309502f401bc12457780a643a9730bd": {
+   "model": "gpt",
+   "path": "C:\\my_Purdue\\my_class\\2026-Fall\\CNIT574-Information security and privacy in LLM\\group_project\\data\\cache\\gpt-6.2-sol\\6402cebc49e5573e9dda0504d15c181ed309502f401bc12457780a643a9730bd.json",
+   "tag": "e3-D"
+  }
+ }
+}

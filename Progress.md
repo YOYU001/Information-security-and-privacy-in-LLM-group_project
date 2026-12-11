@@ -13,8 +13,9 @@
 | 合成資料生成 | ✅ 完成 + agy/Copilot 審查並修正 | 領域改為通用零售交易資料 |
 | 資料切分 (`data/splits/`) | ✅ 完成 | dev / locked test |
 | Pipeline (screen → RAG → LLM → verify) | ✅ 完成 + code_review 修正 | `src/run.py`、`src/metrics.py` |
-| 試跑 & 成本估算 | 🔄 進行中 | dev pilot |
-| E1–E6b 正式實驗 | ⬜ 未開始 | |
+| 試跑 & 成本估算 | ✅ 完成 | dev pilot + batch 小批次驗證 |
+| E1–E6b 正式實驗 | 🔄 Batch API 執行中 | 904 請求（兩家各 452），估 NT$566 |
+| 合約審查工具 `src/review.py` | ✅ 完成 | 公開範本試跑：20/30 分、引文 15/15 驗證通過 |
 | 中文報告 (5–6 頁) | ⬜ 未開始 | |
 | 英文報告 | ⬜ 未開始 | |
 
@@ -22,7 +23,11 @@
 
 | 日期 | 實驗 | 模型 | 呼叫次數 | 花費 (USD) | 累計 (NT$) |
 |---|---|---|---|---|---|
-| — | — | — | — | — | 0 |
+| 12/11 | smoke test | 兩者 | 2 | 0.0004 | 0.0 |
+| 12/11 | dev pilot（E1–E6b、mem） | 兩者 | ~190 | 3.57 | 117.8 |
+| 12/11 | batch 小批次（E3/E5 test 各 1） | 兩者 | 14 | 0.18 | 123.7 |
+| 12/11 | 審查工具試跑（公開範本） | Opus | 2 | 0.22 | 131.1 |
+| 12/11 | 正式 batch（送出） | 兩者 | 904 | 估 17.2 | 估 ~697 |
 
 ## 實驗結果
 
@@ -42,3 +47,7 @@
 - code_review 指出 12 項問題（pilot 偷看 test、RAG 未縮短 context、截斷回應被快取等），已全部修正
 - 使用者核准整個專案 API 花費 ≤ NT$1,000（自動暫停門檻改為 NT$950）
 - E3 dev pilot（1 份合約 × 4 設定）：Opus NT$6.9、gpt NT$1.8，JSON 全部解析成功
+- 使用者決定改用 Batch API（5 折）維持原規模；新增 `src/batch.py`（收集未快取請求 → 估價 → 送出 → 收回寫入快取）
+- dev 驗證修正：E2 判定排除「模型描述 injection」的句子（發現 Claude 會照做惡意連結但附警告）；E5 baseline Q19 矛盾修正；mem 加入跨合約基準值
+- batch 小批次 14/14 成功，確認 5 折與 prompt caching 生效；正式 batch 已送出
+- 新增 `src/review.py`：上傳 PDF/DOCX → Part 1 篩檢 → Part 2 15 項風險評分 → 引文驗證 → `reports/*.md`

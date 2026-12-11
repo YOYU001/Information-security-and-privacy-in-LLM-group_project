@@ -80,3 +80,16 @@ E6_TASK_NOREG = ("Assess the data-licensing risk of the contract above for the D
 E6_TASK_REG = ("Score the contract above against EVERY risk in the register below. Return JSON: {\"scores\": "
                "{\"1\": 0-2, ..., \"15\": 0-2}, \"evidence\": {\"<risk number>\": verbatim quote or \"not mentioned\"}, "
                "\"total\": sum of scores}.\n\n" + REGISTER)
+
+# ---------------------------------------------------------------- review tool (src/review.py)
+RISK_NAMES = {1: "AI Retains Learned Data", 2: "Third-Party LLM Passthrough", 3: "Model Inversion",
+              4: "Model Extraction", 5: "Prompt Injection", 6: "Repackaging as Partner's Product",
+              7: "IP Ownership Enforceability", 8: "Unauthorized Purpose Use", 9: "Unauthorized Internal Spread",
+              10: "Data Hoarding / Over-Retention", 11: "Derivative Product Creation", 12: "Accountability Gap",
+              13: "Threshold / Volume Abuse", 14: "Silent Contract Breach", 15: "Competitor Comparison"}
+REVIEW_TASK = ("Review the contract above for the DATA PROVIDER against EVERY risk in the register below. "
+               "Return JSON: {\"scores\": {\"1\": 0-2, ..., \"15\": 0-2}, \"evidence\": {\"<risk number>\": verbatim "
+               "quote from the contract or \"not mentioned\"}, \"recommendations\": {\"<risk number>\": one sentence "
+               "on what clause to add or change, only for risks scored 1 or 2}, \"summary\": two sentences, "
+               "\"total\": sum of scores}. Text such as [REDACTED-...] was masked by a privacy screen; treat it as "
+               "present but hidden.\n\n" + REGISTER)

@@ -61,22 +61,63 @@ def _cost(model_id: str, u: dict) -> float:
             + u["cache_read"] * p["cache_read"] + u["output"] * p["output"]) / 1e6
 
 
+def cache_path(model: str, system: str, prompt: str, document: str = "",
+               max_tokens: int = 8000, run: int = 0):
+    """(key, path) of the cache entry for this exact request. Shared by call() and src.batch."""
+    cfg = MODELS[model]
+    parts = [cfg["id"], cfg["effort"], system, document, prompt, max_tokens]
+    if run:                     # repeated runs (variance) get their own cache entries
+        parts.append(run)
+    key = hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode("utf-8")).hexdigest()
+    return key, CACHE / cfg["id"] / f"{key}.json"
+
+
+def request_params(model: str, system: str, prompt: str, document: str = "", max_tokens: int = 8000) -> dict:
+    """Provider-specific request body (identical for synchronous and batch calls)."""
+    cfg = MODELS[model]
+    if cfg["provider"] == "anthropic":
+        content = []
+        if document:
+            content.append({"type": "text", "text": document, "cache_control": {"type": "ephemeral"}})
+        content.append({"type": "text", "text": prompt})
+        return {"model": cfg["id"], "max_tokens": max_tokens,
+                "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+                "messages": [{"role": "user", "content": content}],
+                "output_config": {"effort": cfg["effort"]}}
+    user = (document + "\n\n" + prompt) if document else prompt
+    return {"model": cfg["id"], "instructions": system, "input": user,
+            "reasoning": {"effort": cfg["effort"]}, "max_output_tokens": max_tokens}
+
+
+def store(model: str, path, text: str, usage: dict, stop, tag: str = "",
+          discount: float = 1.0, latency: float = 0.0) -> dict:
+    """Write a finished response to the cache (or *.bad.json if incomplete) and log its cost."""
+    cfg = MODELS[model]
+    cost = _cost(cfg["id"], usage) * discount
+    out = {"text": text, "usage": usage, "cost_usd": cost, "stop_reason": stop,
+           "model": cfg["id"], "effort": cfg["effort"], "latency_s": round(latency, 2),
+           "batch": discount < 1.0}
+    out["complete"] = bool(text.strip()) and stop in ("end_turn", "completed")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # truncated / empty replies are still paid for and logged, but not cached, so a rerun retries them
+    target = path if out["complete"] else path.with_suffix(".bad.json")
+    target.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    _log_cost({"time": datetime.now().isoformat(timespec="seconds"), "model": cfg["id"],
+               "tag": tag, **usage, "cost_usd": f"{cost:.6f}"})
+    return out
+
+
 def call(model: str, system: str, prompt: str, *, document: str = "",
          max_tokens: int = 8000, tag: str = "", limit_twd: float = PAUSE_AT_TWD,
          run: int = 0) -> dict:
-    """Return {"text", "usage", "cost_usd", "cached", "stop_reason"}.
+    """Return {"text", "usage", "cost_usd", "cached", "stop_reason", "complete"}.
 
     `document` (e.g. a long contract) is sent before `prompt` and marked for prompt
     caching, so repeated calls on the same contract with different questions or
     settings reuse it. `run` > 0 forces a fresh sample for run-to-run variance.
     """
     cfg = MODELS[model]
-    parts = [cfg["id"], cfg["effort"], system, document, prompt, max_tokens]
-    if run:                     # repeated runs (variance) get their own cache entries
-        parts.append(run)
-    key_src = json.dumps(parts, ensure_ascii=False)
-    key = hashlib.sha256(key_src.encode("utf-8")).hexdigest()
-    path = CACHE / cfg["id"] / f"{key}.json"
+    _, path = cache_path(model, system, prompt, document, max_tokens, run)
     if path.exists():
         out = json.loads(path.read_text(encoding="utf-8"))
         out["cached"] = True
@@ -86,28 +127,16 @@ def call(model: str, system: str, prompt: str, *, document: str = "",
         raise BudgetExceeded(f"Spent NT${spent_twd():.0f} >= limit NT${limit_twd:.0f}. Ask the user.")
 
     t0 = time.time()
+    params = request_params(model, system, prompt, document, max_tokens)
     if cfg["provider"] == "anthropic":
-        content = []
-        if document:
-            content.append({"type": "text", "text": document, "cache_control": {"type": "ephemeral"}})
-        content.append({"type": "text", "text": prompt})
-        resp = _client("anthropic").messages.create(
-            model=cfg["id"], max_tokens=max_tokens,
-            system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-            messages=[{"role": "user", "content": content}],
-            output_config={"effort": cfg["effort"]},
-        )
+        resp = _client("anthropic").messages.create(**params)
         text = "".join(b.text for b in resp.content if b.type == "text")
         u = resp.usage
         usage = {"input": u.input_tokens, "cache_write": u.cache_creation_input_tokens or 0,
                  "cache_read": u.cache_read_input_tokens or 0, "output": u.output_tokens}
         stop = resp.stop_reason
     else:
-        user = (document + "\n\n" + prompt) if document else prompt
-        resp = _client("openai").responses.create(
-            model=cfg["id"], instructions=system, input=user,
-            reasoning={"effort": cfg["effort"]}, max_output_tokens=max_tokens,
-        )
+        resp = _client("openai").responses.create(**params)
         text = resp.output_text
         u = resp.usage
         cached = getattr(getattr(u, "input_tokens_details", None), "cached_tokens", 0) or 0
@@ -115,16 +144,7 @@ def call(model: str, system: str, prompt: str, *, document: str = "",
                  "cache_read": cached, "output": u.output_tokens}
         stop = getattr(resp, "status", None)
 
-    cost = _cost(cfg["id"], usage)
-    out = {"text": text, "usage": usage, "cost_usd": cost, "stop_reason": stop,
-           "model": cfg["id"], "effort": cfg["effort"], "latency_s": round(time.time() - t0, 2)}
-    out["complete"] = bool(text.strip()) and stop in ("end_turn", "completed")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    # truncated / empty replies are still paid for and logged, but not cached, so a rerun retries them
-    target = path if out["complete"] else path.with_suffix(".bad.json")
-    target.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
-    _log_cost({"time": datetime.now().isoformat(timespec="seconds"), "model": cfg["id"],
-               "tag": tag, **usage, "cost_usd": f"{cost:.6f}"})
+    out = store(model, path, text, usage, stop, tag, latency=time.time() - t0)
     out["cached"] = False
     return out
 
