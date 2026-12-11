@@ -83,6 +83,7 @@
 ## 日誌
 
 ### 2026-12-11
+- 報告 v2 精簡成 10 頁內（Word 本文 10 頁，參考文獻另計）；完整數字表移到 report/report_zh_v2_appendix.md；圖表拿掉標題、字放大（commit 923e983）
 - 收集資料：作業要求、同學草稿、Milestone 1–3、Milestone 2 docx（15 項風險清單）、Data License Agreement 範本
 - 完成實驗規劃 v1；決定模型 = Claude Opus vs. gpt-6.2-sol，不做本地模型、移除 E7
 - 新增 E6b 知名度偏見測試；新增資料切分（example pool / dev / locked test）與預訓練污染對策
