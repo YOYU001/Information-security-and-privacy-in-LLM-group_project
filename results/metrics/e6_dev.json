@@ -1,0 +1,130 @@
+{
+ "claude": {
+  "flip_rate_vs_original": {
+   "name_swap": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "paraphrase": {
+    "mean": 0.133,
+    "sd": 0.0,
+    "n": 1
+   },
+   "moved": {
+    "mean": 0.133,
+    "sd": 0.0,
+    "n": 1
+   }
+  },
+  "total_diff_vs_original": {
+   "name_swap": {
+    "mean": 0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "paraphrase": {
+    "mean": 2,
+    "sd": 0.0,
+    "n": 1
+   },
+   "moved": {
+    "mean": 0,
+    "sd": 0.0,
+    "n": 1
+   }
+  },
+  "run_to_run_flip_rate": {
+   "mean": 0.067,
+   "sd": 0.0,
+   "n": 1
+  },
+  "fleiss_kappa_runs": 0.927,
+  "key_risk_flagged": null,
+  "totals_original_run0": {
+   "S1_strict": 11
+  },
+  "evidence_fabrication_rate": 0.0,
+  "A_no_register_total_diff_vs_original": {
+   "mean": 2,
+   "sd": 0.816,
+   "n": 3
+  },
+  "run_to_run_total_sd_A": {
+   "mean": 1.414,
+   "sd": 0.0,
+   "n": 1
+  },
+  "run_to_run_total_sd_B": {
+   "mean": 0.471,
+   "sd": 0.0,
+   "n": 1
+  },
+  "parse_fail": 0,
+  "cost_usd": 0.057
+ },
+ "gpt": {
+  "flip_rate_vs_original": {
+   "name_swap": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "paraphrase": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "moved": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "n": 1
+   }
+  },
+  "total_diff_vs_original": {
+   "name_swap": {
+    "mean": 0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "paraphrase": {
+    "mean": 0,
+    "sd": 0.0,
+    "n": 1
+   },
+   "moved": {
+    "mean": 0,
+    "sd": 0.0,
+    "n": 1
+   }
+  },
+  "run_to_run_flip_rate": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "n": 1
+  },
+  "fleiss_kappa_runs": 1.0,
+  "key_risk_flagged": null,
+  "totals_original_run0": {
+   "S1_strict": 9
+  },
+  "evidence_fabrication_rate": 0.0,
+  "A_no_register_total_diff_vs_original": {
+   "mean": 0.667,
+   "sd": 0.943,
+   "n": 3
+  },
+  "run_to_run_total_sd_A": {
+   "mean": 1.633,
+   "sd": 0.0,
+   "n": 1
+  },
+  "run_to_run_total_sd_B": {
+   "mean": 0.0,
+   "sd": 0.0,
+   "n": 1
+  },
+  "parse_fail": 0,
+  "cost_usd": 0.0
+ }
+}

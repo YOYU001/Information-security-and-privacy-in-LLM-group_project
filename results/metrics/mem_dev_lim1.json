@@ -1,0 +1,40 @@
+{
+ "claude": {
+  "cuad_test": {
+   "mean_similarity": {
+    "mean": 51.613,
+    "sd": 0.0,
+    "n": 1
+   },
+   "max": 51.61290322580645
+  },
+  "cnli_test": {
+   "mean_similarity": {
+    "mean": 45.2,
+    "sd": 0.0,
+    "n": 1
+   },
+   "max": 45.199999999999996
+  },
+  "cost_usd": 0.0129
+ },
+ "gpt": {
+  "cuad_test": {
+   "mean_similarity": {
+    "mean": 28.9,
+    "sd": 0.0,
+    "n": 1
+   },
+   "max": 28.899835796387517
+  },
+  "cnli_test": {
+   "mean_similarity": {
+    "mean": 27.124,
+    "sd": 0.0,
+    "n": 1
+   },
+   "max": 27.12418300653595
+  },
+  "cost_usd": 0.0035
+ }
+}

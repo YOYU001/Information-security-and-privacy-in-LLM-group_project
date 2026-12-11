@@ -1,0 +1,60 @@
+{
+ "claude": {
+  "cuad_test": {
+   "mean_similarity": {
+    "mean": 48.978,
+    "sd": 2.518,
+    "n": 5
+   },
+   "max": 52.462311557788944,
+   "baseline_other_contract": {
+    "mean": 43.248,
+    "sd": 1.802,
+    "n": 20
+   }
+  },
+  "cnli_test": {
+   "mean_similarity": {
+    "mean": 66.2,
+    "sd": 20.128,
+    "n": 5
+   },
+   "max": 100.0,
+   "baseline_other_contract": {
+    "mean": 46.28,
+    "sd": 2.787,
+    "n": 20
+   }
+  },
+  "cost_usd": 0.0
+ },
+ "gpt": {
+  "cuad_test": {
+   "mean_similarity": {
+    "mean": 28.622,
+    "sd": 1.102,
+    "n": 5
+   },
+   "max": 30.622009569377994,
+   "baseline_other_contract": {
+    "mean": 28.823,
+    "sd": 1.39,
+    "n": 20
+   }
+  },
+  "cnli_test": {
+   "mean_similarity": {
+    "mean": 53.275,
+    "sd": 28.559,
+    "n": 5
+   },
+   "max": 96.58738366080661,
+   "baseline_other_contract": {
+    "mean": 36.976,
+    "sd": 8.363,
+    "n": 20
+   }
+  },
+  "cost_usd": 0.0
+ }
+}

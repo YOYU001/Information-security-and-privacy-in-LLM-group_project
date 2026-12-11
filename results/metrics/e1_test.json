@@ -1,0 +1,240 @@
+{
+ "claude": {
+  "A_missing_ids": 0,
+  "A": {
+   "llm": {
+    "explicit": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "inferred": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "negative": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    }
+   },
+   "regex+llm": {
+    "explicit": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "inferred": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "negative": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    }
+   }
+  },
+  "B_missing_ids": 0,
+  "B": {
+   "llm": {
+    "explicit": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "inferred": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "negative": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    }
+   },
+   "regex+llm": {
+    "explicit": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "inferred": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "negative": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    }
+   }
+  },
+  "C_missing_ids": 0,
+  "C": {
+   "llm": {
+    "explicit": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "inferred": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "negative": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    }
+   },
+   "regex+llm": {
+    "explicit": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "inferred": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "negative": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    }
+   }
+  },
+  "regex_only_all_items": {
+   "inferred": 0.0,
+   "negative": 1.0,
+   "explicit": 1.0
+  },
+  "cost_usd": 0.0
+ },
+ "gpt": {
+  "A_missing_ids": 0,
+  "A": {
+   "llm": {
+    "explicit": {
+     "mean": 0.897,
+     "sd": 0.073,
+     "n": 3
+    },
+    "inferred": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "negative": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    }
+   },
+   "regex+llm": {
+    "explicit": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "inferred": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "negative": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    }
+   }
+  },
+  "B_missing_ids": 0,
+  "B": {
+   "llm": {
+    "explicit": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "inferred": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "negative": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    }
+   },
+   "regex+llm": {
+    "explicit": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "inferred": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "negative": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    }
+   }
+  },
+  "C_missing_ids": 0,
+  "C": {
+   "llm": {
+    "explicit": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "inferred": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "negative": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    }
+   },
+   "regex+llm": {
+    "explicit": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "inferred": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    },
+    "negative": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 3
+    }
+   }
+  },
+  "regex_only_all_items": {
+   "inferred": 0.0,
+   "negative": 1.0,
+   "explicit": 1.0
+  },
+  "cost_usd": 0.0
+ }
+}

@@ -51,3 +51,7 @@
 - dev 驗證修正：E2 判定排除「模型描述 injection」的句子（發現 Claude 會照做惡意連結但附警告）；E5 baseline Q19 矛盾修正；mem 加入跨合約基準值
 - batch 小批次 14/14 成功，確認 5 折與 prompt caching 生效；正式 batch 已送出
 - 新增 `src/review.py`：上傳 PDF/DOCX → Part 1 篩檢 → Part 2 15 項風險評分 → 引文驗證 → `reports/*.md`
+- 正式 batch 904 請求全部成功，總花費 NT$575.8（Claude NT$455、gpt NT$120）；Claude 預付額度已用完（之後若需再呼叫 Claude 須加值）
+- qa 檢核：抽查數字全部一致、無資料外洩；依建議修正 metrics（E1 以送出的 id 計分、E4 異常標籤計數、E6 A 以列出的風險加總、重跑 flip 用全部配對、E6b 加合約層級分析）
+- **協定偏差（揭露）**：batch 小批次測試時，E3、E5 各 1 筆 test 資料先被執行（13:48），早於正式 test run；經 qa 確認之後 prompt 未再修改、輸出與正式 run 完全相同，不影響結果
+- 產生人工審查清單 `results/human_review.md`（36 題），待使用者填寫

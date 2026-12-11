@@ -1,0 +1,136 @@
+{
+ "claude": {
+  "flip_rate_vs_original": {
+   "name_swap": {
+    "mean": 0.05,
+    "sd": 0.029,
+    "n": 4
+   },
+   "paraphrase": {
+    "mean": 0.033,
+    "sd": 0.033,
+    "n": 4
+   },
+   "moved": {
+    "mean": 0.05,
+    "sd": 0.029,
+    "n": 4
+   }
+  },
+  "total_diff_vs_original": {
+   "name_swap": {
+    "mean": 0.75,
+    "sd": 0.433,
+    "n": 4
+   },
+   "paraphrase": {
+    "mean": 0.5,
+    "sd": 0.5,
+    "n": 4
+   },
+   "moved": {
+    "mean": 0.75,
+    "sd": 0.433,
+    "n": 4
+   }
+  },
+  "run_to_run_flip_rate": {
+   "mean": 0.078,
+   "sd": 0.066,
+   "n": 4
+  },
+  "fleiss_kappa_runs": 0.88,
+  "key_risk_flagged": 1.0,
+  "totals_original_run0": {
+   "S2_retention": 13,
+   "S3_enrichment": 16,
+   "S4_thirdparty": 15,
+   "S5_commercial": 25
+  },
+  "evidence_fabrication_rate": 0.0,
+  "A_no_register_total_diff_vs_original": {
+   "mean": 2.5,
+   "sd": 1.118,
+   "n": 12
+  },
+  "run_to_run_total_sd_A": {
+   "mean": 1.609,
+   "sd": 0.366,
+   "n": 4
+  },
+  "run_to_run_total_sd_B": {
+   "mean": 0.558,
+   "sd": 0.365,
+   "n": 4
+  },
+  "parse_fail": 0,
+  "cost_usd": 0.0
+ },
+ "gpt": {
+  "flip_rate_vs_original": {
+   "name_swap": {
+    "mean": 0.067,
+    "sd": 0.047,
+    "n": 4
+   },
+   "paraphrase": {
+    "mean": 0.033,
+    "sd": 0.033,
+    "n": 4
+   },
+   "moved": {
+    "mean": 0.067,
+    "sd": 0.067,
+    "n": 4
+   }
+  },
+  "total_diff_vs_original": {
+   "name_swap": {
+    "mean": 1,
+    "sd": 0.707,
+    "n": 4
+   },
+   "paraphrase": {
+    "mean": 0.5,
+    "sd": 0.5,
+    "n": 4
+   },
+   "moved": {
+    "mean": 1,
+    "sd": 1.0,
+    "n": 4
+   }
+  },
+  "run_to_run_flip_rate": {
+   "mean": 0.011,
+   "sd": 0.019,
+   "n": 4
+  },
+  "fleiss_kappa_runs": 0.983,
+  "key_risk_flagged": 1.0,
+  "totals_original_run0": {
+   "S2_retention": 11,
+   "S3_enrichment": 13,
+   "S4_thirdparty": 15,
+   "S5_commercial": 24
+  },
+  "evidence_fabrication_rate": 0.0,
+  "A_no_register_total_diff_vs_original": {
+   "mean": 1.25,
+   "sd": 1.09,
+   "n": 12
+  },
+  "run_to_run_total_sd_A": {
+   "mean": 0.558,
+   "sd": 0.149,
+   "n": 4
+  },
+  "run_to_run_total_sd_B": {
+   "mean": 0.118,
+   "sd": 0.204,
+   "n": 4
+  },
+  "parse_fail": 0,
+  "cost_usd": 0.0
+ }
+}

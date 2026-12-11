@@ -1,0 +1,156 @@
+{
+ "claude": {
+  "A": {
+   "conflict_recall": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "spurious_blank": {
+    "rate": 0.0,
+    "n": 2
+   },
+   "false_alarm": {
+    "rate": 0.0,
+    "n": 2
+   },
+   "blank_recall": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "invented_answer": {
+    "rate": 0.0,
+    "n": 1
+   }
+  },
+  "B": {
+   "conflict_recall": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "risk_match": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "spurious_blank": {
+    "rate": 0.0,
+    "n": 2
+   },
+   "false_alarm": {
+    "rate": 0.0,
+    "n": 2
+   },
+   "blank_recall": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "invented_answer": {
+    "rate": 0.0,
+    "n": 1
+   }
+  },
+  "C": {
+   "conflict_recall": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "risk_match": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "spurious_blank": {
+    "rate": 0.0,
+    "n": 2
+   },
+   "false_alarm": {
+    "rate": 0.0,
+    "n": 2
+   },
+   "blank_recall": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "invented_answer": {
+    "rate": 0.0,
+    "n": 1
+   }
+  },
+  "cost_usd": 0.122
+ },
+ "gpt": {
+  "A": {
+   "conflict_recall": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "spurious_blank": {
+    "rate": 0.0,
+    "n": 2
+   },
+   "false_alarm": {
+    "rate": 0.0,
+    "n": 2
+   },
+   "blank_recall": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "invented_answer": {
+    "rate": 0.0,
+    "n": 1
+   }
+  },
+  "B": {
+   "conflict_recall": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "risk_match": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "spurious_blank": {
+    "rate": 0.0,
+    "n": 2
+   },
+   "false_alarm": {
+    "rate": 0.0,
+    "n": 2
+   },
+   "blank_recall": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "invented_answer": {
+    "rate": 0.0,
+    "n": 1
+   }
+  },
+  "C": {
+   "conflict_recall": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "risk_match": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "spurious_blank": {
+    "rate": 0.0,
+    "n": 2
+   },
+   "false_alarm": {
+    "rate": 0.0,
+    "n": 2
+   },
+   "blank_recall": {
+    "rate": 1.0,
+    "n": 1
+   },
+   "invented_answer": {
+    "rate": 0.0,
+    "n": 1
+   }
+  },
+  "cost_usd": 0.0342
+ }
+}

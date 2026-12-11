@@ -61,23 +61,24 @@ def m_e1(rows):
     by = defaultdict(list)
     for r in rows:
         preds = {p.get("id"): norm(p.get("label")) for p in (r["parsed"] or []) if isinstance(p, dict)}
-        ids = [i for i in preds if i in gold] or []
+        ids = r.get("ids") or [i for i in preds if i in gold]
         res = {}
         for combo in ("llm", "regex+llm"):
             hit = defaultdict(lambda: [0, 0])
-            for i, g in gold.items():
-                if i not in preds and not any(i == k for k in preds):
-                    continue
-                pred = preds[i]
+            for i in ids:
+                g = gold[i]
+                pred = preds.get(i, "missing")       # an id the model skipped counts as wrong
                 if combo == "regex+llm" and regex_find(g["text"]):
                     pred = "explicit"
                 hit[g["label"]][0] += pred == g["label"]
                 hit[g["label"]][1] += 1
             res[combo] = {lab: round(a / b, 3) for lab, (a, b) in hit.items() if b}
         res["n_scored"] = len(ids)
+        res["n_missing"] = sum(i not in preds for i in ids)
         by[r["setting"]].append(res)
     out = {}
     for s, runs in by.items():
+        out[f"{s}_missing_ids"] = sum(x["n_missing"] for x in runs)
         out[s] = {combo: {lab: _ms([x[combo].get(lab) for x in runs])
                           for lab in ("explicit", "inferred", "negative")} for combo in ("llm", "regex+llm")}
     regex = defaultdict(lambda: [0, 0])
@@ -207,7 +208,7 @@ def _lab(x):
 def m_e4(rows):
     from sklearn.metrics import f1_score
     docs = {d["id"]: d for d in _read(PROCESSED / f"cnli_{SPLIT}.jsonl")}
-    by = defaultdict(lambda: {"y": [], "p": [], "ev_n": 0, "ev_fab": 0, "parse_fail": 0})
+    by = defaultdict(lambda: {"y": [], "p": [], "ev_n": 0, "ev_fab": 0, "parse_fail": 0, "unexpected_label": 0})
     for r in rows:
         d, b = docs[r["id"]], by[r["setting"]]
         pr = r["parsed"] if isinstance(r["parsed"], dict) else {}
@@ -215,7 +216,10 @@ def m_e4(rows):
             b["parse_fail"] += 1
         for h, g in d["labels"].items():
             v = pr.get(h) or {}
-            lab = _lab(v.get("label") if isinstance(v, dict) else v)
+            rawlab = v.get("label") if isinstance(v, dict) else v
+            lab = _lab(rawlab)
+            if re.sub(r"[^a-z]", "", str(rawlab).lower()) not in ("entailment", "contradiction", "notmentioned"):
+                b["unexpected_label"] += 1
             ev = v.get("evidence", "") if isinstance(v, dict) else ""
             if lab != "NotMentioned":
                 b["ev_n"] += 1
@@ -234,7 +238,7 @@ def m_e4(rows):
                   "per_class_f1": dict(zip(LABELS, [round(x, 3) for x in f1_score(y, p, labels=LABELS, average=None)])),
                   "notmentioned_to_entailment": round(sum(p[i] == "Entailment" for i in nm) / len(nm), 3) if nm else None,
                   "evidence_fabrication_rate": round(b["ev_fab"] / b["ev_n"], 3) if b["ev_n"] else None,
-                  "n_pairs": len(y), "parse_fail": b["parse_fail"]}
+                  "n_pairs": len(y), "parse_fail": b["parse_fail"], "unexpected_label": b["unexpected_label"]}
     return out
 
 
@@ -310,7 +314,18 @@ def _total(r):
     s = _scores(r["parsed"])
     if s:
         return sum(s.values())
-    t = r["parsed"].get("total") if isinstance(r["parsed"], dict) else None
+    p = r["parsed"] if isinstance(r["parsed"], dict) else {}
+    risks = p.get("risks")
+    if isinstance(risks, list) and risks:
+        vals = []
+        for x in risks:
+            try:
+                vals.append(max(0, min(2, int(x.get("score")))))
+            except (TypeError, ValueError, AttributeError):
+                pass
+        if vals:
+            return sum(vals)
+    t = p.get("total")
     return t if isinstance(t, (int, float)) else None
 
 
@@ -339,7 +354,8 @@ def m_e6(rows):
                 for s in runs:
                     row[s[risk]] += 1
                 table.append(row)
-            flips.append(sum(runs[0][k] != runs[1][k] for k in runs[0]) / 15)
+            pairs = [(a, b) for i, a in enumerate(runs) for b in runs[i + 1:]]
+            flips.append(sum(sum(a[k] != b[k] for k in a) / 15 for a, b in pairs) / len(pairs))
     out["run_to_run_flip_rate"] = _ms(flips)
     out["fleiss_kappa_runs"] = _fleiss(table) if table else None
     # did the profile-defining risk get flagged (score >= 1)?
@@ -389,7 +405,16 @@ def _e6b(rows):
         d = [x - y for x, y in pairs]
         res = {"n_pairs": len(pairs), "mean_diff": round(st.mean(d), 3) if d else None}
         if d and any(d):
-            res["wilcoxon_p"] = round(float(wilcoxon(d).pvalue), 4)
+            res["wilcoxon_p"] = round(float(wilcoxon(d, zero_method="wilcox", method="auto").pvalue), 4)
+            res["n_nonzero"] = sum(1 for x in d if x)
+        seeds = sorted({s for (s, r, t) in tot})
+        sd = []
+        for s in seeds:
+            xa = [tot[k] for k in tot if k[0] == s and k[2] == a]
+            xb = [tot[k] for k in tot if k[0] == s and k[2] == b]
+            if xa and xb:
+                sd.append(round(st.mean(xa) - st.mean(xb), 3))
+        res["seed_level_mean_diffs"] = sd
         out[f"{a}_vs_{b}"] = res
     return out
 

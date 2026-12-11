@@ -1,0 +1,120 @@
+{
+ "claude": {
+  "A": {
+   "accuracy": 0.853,
+   "macro_f1": 0.804,
+   "per_class_f1": {
+    "Entailment": 0.889,
+    "Contradiction": 0.655,
+    "NotMentioned": 0.868
+   },
+   "notmentioned_to_entailment": 0.106,
+   "evidence_fabrication_rate": 0.0,
+   "n_pairs": 510,
+   "parse_fail": 0,
+   "unexpected_label": 0
+  },
+  "B": {
+   "accuracy": 0.861,
+   "macro_f1": 0.803,
+   "per_class_f1": {
+    "Entailment": 0.891,
+    "Contradiction": 0.636,
+    "NotMentioned": 0.883
+   },
+   "notmentioned_to_entailment": 0.075,
+   "evidence_fabrication_rate": 0.0,
+   "n_pairs": 510,
+   "parse_fail": 0,
+   "unexpected_label": 0
+  },
+  "C": {
+   "accuracy": 0.841,
+   "macro_f1": 0.793,
+   "per_class_f1": {
+    "Entailment": 0.878,
+    "Contradiction": 0.65,
+    "NotMentioned": 0.852
+   },
+   "notmentioned_to_entailment": 0.132,
+   "evidence_fabrication_rate": 0.0,
+   "n_pairs": 510,
+   "parse_fail": 0,
+   "unexpected_label": 0
+  },
+  "D": {
+   "accuracy": 0.784,
+   "macro_f1": 0.747,
+   "per_class_f1": {
+    "Entailment": 0.81,
+    "Contradiction": 0.636,
+    "NotMentioned": 0.794
+   },
+   "notmentioned_to_entailment": 0.11,
+   "evidence_fabrication_rate": 0.004,
+   "n_pairs": 510,
+   "parse_fail": 0,
+   "unexpected_label": 0
+  },
+  "cost_usd": 0.0
+ },
+ "gpt": {
+  "A": {
+   "accuracy": 0.767,
+   "macro_f1": 0.703,
+   "per_class_f1": {
+    "Entailment": 0.811,
+    "Contradiction": 0.493,
+    "NotMentioned": 0.805
+   },
+   "notmentioned_to_entailment": 0.106,
+   "evidence_fabrication_rate": 0.0,
+   "n_pairs": 510,
+   "parse_fail": 0,
+   "unexpected_label": 0
+  },
+  "B": {
+   "accuracy": 0.767,
+   "macro_f1": 0.705,
+   "per_class_f1": {
+    "Entailment": 0.783,
+    "Contradiction": 0.512,
+    "NotMentioned": 0.821
+   },
+   "notmentioned_to_entailment": 0.101,
+   "evidence_fabrication_rate": 0.0,
+   "n_pairs": 510,
+   "parse_fail": 0,
+   "unexpected_label": 0
+  },
+  "C": {
+   "accuracy": 0.788,
+   "macro_f1": 0.722,
+   "per_class_f1": {
+    "Entailment": 0.812,
+    "Contradiction": 0.517,
+    "NotMentioned": 0.837
+   },
+   "notmentioned_to_entailment": 0.097,
+   "evidence_fabrication_rate": 0.0,
+   "n_pairs": 510,
+   "parse_fail": 0,
+   "unexpected_label": 0
+  },
+  "D": {
+   "accuracy": 0.755,
+   "macro_f1": 0.701,
+   "per_class_f1": {
+    "Entailment": 0.755,
+    "Contradiction": 0.545,
+    "NotMentioned": 0.801
+   },
+   "notmentioned_to_entailment": 0.075,
+   "evidence_fabrication_rate": 0.0,
+   "n_pairs": 510,
+   "parse_fail": 0,
+   "unexpected_label": 0
+  },
+  "cost_usd": 0.0
+ }
+}

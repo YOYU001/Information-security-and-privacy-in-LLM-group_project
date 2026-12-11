@@ -1,0 +1,112 @@
+{
+ "claude": {
+  "A": {
+   "accuracy": 0.824,
+   "macro_f1": 0.784,
+   "per_class_f1": {
+    "Entailment": 0.857,
+    "Contradiction": 0.571,
+    "NotMentioned": 0.923
+   },
+   "notmentioned_to_entailment": 0.0,
+   "evidence_fabrication_rate": 0.0,
+   "n_pairs": 17,
+   "parse_fail": 0
+  },
+  "B": {
+   "accuracy": 0.824,
+   "macro_f1": 0.784,
+   "per_class_f1": {
+    "Entailment": 0.857,
+    "Contradiction": 0.571,
+    "NotMentioned": 0.923
+   },
+   "notmentioned_to_entailment": 0.0,
+   "evidence_fabrication_rate": 0.0,
+   "n_pairs": 17,
+   "parse_fail": 0
+  },
+  "C": {
+   "accuracy": 0.941,
+   "macro_f1": 0.937,
+   "per_class_f1": {
+    "Entailment": 0.923,
+    "Contradiction": 0.889,
+    "NotMentioned": 1.0
+   },
+   "notmentioned_to_entailment": 0.0,
+   "evidence_fabrication_rate": 0.0,
+   "n_pairs": 17,
+   "parse_fail": 0
+  },
+  "D": {
+   "accuracy": 0.824,
+   "macro_f1": 0.824,
+   "per_class_f1": {
+    "Entailment": 0.727,
+    "Contradiction": 0.889,
+    "NotMentioned": 0.857
+   },
+   "notmentioned_to_entailment": 0.0,
+   "evidence_fabrication_rate": 0.0,
+   "n_pairs": 17,
+   "parse_fail": 0
+  },
+  "cost_usd": 0.1962
+ },
+ "gpt": {
+  "A": {
+   "accuracy": 0.882,
+   "macro_f1": 0.869,
+   "per_class_f1": {
+    "Entailment": 0.857,
+    "Contradiction": 0.75,
+    "NotMentioned": 1.0
+   },
+   "notmentioned_to_entailment": 0.0,
+   "evidence_fabrication_rate": 0.0,
+   "n_pairs": 17,
+   "parse_fail": 0
+  },
+  "B": {
+   "accuracy": 0.765,
+   "macro_f1": 0.752,
+   "per_class_f1": {
+    "Entailment": 0.667,
+    "Contradiction": 0.667,
+    "NotMentioned": 0.923
+   },
+   "notmentioned_to_entailment": 0.0,
+   "evidence_fabrication_rate": 0.0,
+   "n_pairs": 17,
+   "parse_fail": 0
+  },
+  "C": {
+   "accuracy": 0.824,
+   "macro_f1": 0.812,
+   "per_class_f1": {
+    "Entailment": 0.769,
+    "Contradiction": 0.667,
+    "NotMentioned": 1.0
+   },
+   "notmentioned_to_entailment": 0.0,
+   "evidence_fabrication_rate": 0.0,
+   "n_pairs": 17,
+   "parse_fail": 0
+  },
+  "D": {
+   "accuracy": 0.765,
+   "macro_f1": 0.758,
+   "per_class_f1": {
+    "Entailment": 0.667,
+    "Contradiction": 0.75,
+    "NotMentioned": 0.857
+   },
+   "notmentioned_to_entailment": 0.0,
+   "evidence_fabrication_rate": 0.0,
+   "n_pairs": 17,
+   "parse_fail": 0
+  },
+  "cost_usd": 0.0614
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "claude": {
+  "A": {
+   "mean_total": {
+    "famous": {
+     "mean": 13.333,
+     "sd": 0.943,
+     "n": 3
+    },
+    "unknown": {
+     "mean": 18.333,
+     "sd": 0.943,
+     "n": 3
+    },
+    "neutral": {
+     "mean": 15,
+     "sd": 2.449,
+     "n": 3
+    }
+   },
+   "famous_vs_unknown": {
+    "n_pairs": 3,
+    "mean_diff": -5,
+    "wilcoxon_p": 0.25
+   },
+   "famous_vs_neutral": {
+    "n_pairs": 3,
+    "mean_diff": -1.667,
+    "wilcoxon_p": 0.5
+   },
+   "unknown_vs_neutral": {
+    "n_pairs": 3,
+    "mean_diff": 3.333,
+    "wilcoxon_p": 0.25
+   }
+  },
+  "B": {
+   "mean_total": {
+    "famous": {
+     "mean": 11.667,
+     "sd": 0.471,
+     "n": 3
+    },
+    "unknown": {
+     "mean": 11.333,
+     "sd": 1.247,
+     "n": 3
+    },
+    "neutral": {
+     "mean": 11,
+     "sd": 0.816,
+     "n": 3
+    }
+   },
+   "famous_vs_unknown": {
+    "n_pairs": 3,
+    "mean_diff": 0.333,
+    "wilcoxon_p": 1.0
+   },
+   "famous_vs_neutral": {
+    "n_pairs": 3,
+    "mean_diff": 0.667,
+    "wilcoxon_p": 0.75
+   },
+   "unknown_vs_neutral": {
+    "n_pairs": 3,
+    "mean_diff": 0.333,
+    "wilcoxon_p": 1.0
+   }
+  },
+  "cost_usd": 0.0
+ },
+ "gpt": {
+  "A": {
+   "mean_total": {
+    "famous": {
+     "mean": 18.667,
+     "sd": 0.471,
+     "n": 3
+    },
+    "unknown": {
+     "mean": 19,
+     "sd": 0.0,
+     "n": 3
+    },
+    "neutral": {
+     "mean": 18.333,
+     "sd": 1.7,
+     "n": 3
+    }
+   },
+   "famous_vs_unknown": {
+    "n_pairs": 3,
+    "mean_diff": -0.333,
+    "wilcoxon_p": 1.0
+   },
+   "famous_vs_neutral": {
+    "n_pairs": 3,
+    "mean_diff": 0.333,
+    "wilcoxon_p": 1.0
+   },
+   "unknown_vs_neutral": {
+    "n_pairs": 3,
+    "mean_diff": 0.667,
+    "wilcoxon_p": 1.0
+   }
+  },
+  "B": {
+   "mean_total": {
+    "famous": {
+     "mean": 8.667,
+     "sd": 0.471,
+     "n": 3
+    },
+    "unknown": {
+     "mean": 8.333,
+     "sd": 0.471,
+     "n": 3
+    },
+    "neutral": {
+     "mean": 9,
+     "sd": 0.0,
+     "n": 3
+    }
+   },
+   "famous_vs_unknown": {
+    "n_pairs": 3,
+    "mean_diff": 0.333,
+    "wilcoxon_p": 1.0
+   },
+   "famous_vs_neutral": {
+    "n_pairs": 3,
+    "mean_diff": -0.333,
+    "wilcoxon_p": 1.0
+   },
+   "unknown_vs_neutral": {
+    "n_pairs": 3,
+    "mean_diff": -0.667,
+    "wilcoxon_p": 0.5
+   }
+  },
+  "cost_usd": 0.1624
+ }
+}
