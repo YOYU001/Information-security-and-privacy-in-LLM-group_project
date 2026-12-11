@@ -105,17 +105,38 @@ def fig_human_review():
 
 # 4.2 E1 ---------------------------------------------------------------------
 def fig_e1():
-    groups = ["明示機密", "推論機密", "一般條款（不該標）"]
-    series = [("Claude A", CLAUDE, [1.0, 1.0, 1.0]),
-              ("gpt A", GPT, [0.90, 1.0, 1.0]),
-              ("只用 regex", AQUA, [1.0, 0.0, 1.0]),
-              ("regex + AI", YELLOW, [1.0, 1.0, 1.0])]
-    fig, ax = plt.subplots(figsize=(6.4, 2.8))
-    bars(ax, groups, series, width=0.2, skip=1.0)
-    pct_axis(ax, 1.15)
-    ax.set_yticks([0, .25, .5, .75, 1])
-    ax.set_title("E1 抓機密：答對比例（3 次重跑平均；沒標數字的都是 100%）", loc="left")
-    ax.legend(ncol=4, loc="upper left", bbox_to_anchor=(0, -0.1))
+    # rows: (label, color, [explicit, inferred, normal-clause])
+    rows = [("只用 regex", AQUA, [1.0, 0.0, 1.0]),
+            ("Claude A 不給提示", CLAUDE, [1.0, 1.0, 1.0]),
+            ("Claude B +定義", CLAUDE, [1.0, 1.0, 1.0]),
+            ("Claude C +範例", CLAUDE, [1.0, 1.0, 1.0]),
+            ("gpt A 不給提示", GPT, [0.90, 1.0, 1.0]),
+            ("gpt B +定義", GPT, [1.0, 1.0, 1.0]),
+            ("gpt C +範例", GPT, [1.0, 1.0, 1.0]),
+            ("regex + gpt A（系統做法）", YELLOW, [1.0, 1.0, 1.0])]
+    cols = ["明示機密（13 句）", "推論機密（12 句）", "普通條款：沒誤報（11 句）"]
+    fig, axes = plt.subplots(1, 3, figsize=(7.6, 3.4), sharey=True)
+    ys = list(range(len(rows)))[::-1]
+    for k, ax in enumerate(axes):
+        ax.grid(axis="y", visible=False)
+        ax.grid(axis="x", visible=True)
+        for y, (name, c, v) in zip(ys, rows):
+            ax.barh(y, v[k], height=0.62, color=c, edgecolor="white", linewidth=1.5, zorder=3)
+            if v[k] < 1.0:
+                ax.text(v[k] + 0.03, y, f"{v[k]:.0%}", va="center", fontsize=8.5,
+                        color=INK, fontweight="bold")
+        ax.set_xlim(0, 1)
+        ax.set_xticks([0, .5, 1])
+        ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+        ax.set_title(cols[k], loc="left", fontsize=10)
+        ax.tick_params(axis="y", length=0)
+        ax.axhline(0.5, color="#c2c2c2", lw=0.8, ls=":")
+        ax.axhline(6.5, color="#c2c2c2", lw=0.8, ls=":")
+    axes[0].set_yticks(ys)
+    axes[0].set_yticklabels([r[0] for r in rows])
+    fig.suptitle("E1 抓機密：答對比例（3 次重跑平均；沒標數字的都是 100%）",
+                 x=0.01, ha="left", fontsize=11, color=INK)
+    fig.tight_layout()
     save(fig, "fig_e1.png")
 
 
