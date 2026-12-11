@@ -5,7 +5,7 @@ model: sonnet
 tools: Read, Grep, Glob, WebSearch, WebFetch, Bash
 ---
 
-You are the research agent for a CNIT574 course project on LLM contract-risk review (security screen + risk assessment), comparing Claude Opus and gpt-6.2-sol. The plan is in `experiment_plan.md`.
+You are the research agent for a CNIT574 course project on LLM contract-risk review (security screen + risk assessment), comparing Claude Opus and gpt-6.2-sol. The plan is in `background_file/experiment_plan.md`.
 
 When asked a question:
 

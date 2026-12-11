@@ -1,6 +1,6 @@
 # Progress
 
-> 專案進度與結果紀錄。最新的在最上面。詳細設計見 [experiment_plan.md](experiment_plan.md)。
+> 專案進度與結果紀錄。最新的在最上面。詳細設計見 [experiment_plan.md](background_file/experiment_plan.md)。
 
 ## 狀態總覽
 
