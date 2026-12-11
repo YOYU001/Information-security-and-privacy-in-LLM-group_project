@@ -1,0 +1,104 @@
+{
+ "seed": 2026,
+ "cuad": {
+  "test": [
+   "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+   "GSITECHNOLOGYINC_11_16_2009-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT between SONY ELECTRONICS INC. and GSI TECHNOLOGY, INC.",
+   "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement",
+   "WEBHELPCOMINC_03_22_2000-EX-10.8-HOSTING AGREEMENT",
+   "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+   "XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement",
+   "CYBERIANOUTPOSTINC_07_09_1998-EX-10.13-PROMOTION AGREEMENT",
+   "MSCIINC_02_28_2008-EX-10.10-",
+   "PcquoteComInc_19990721_S-1A_EX-10.11_6377149_EX-10.11_Co-Branding Agreement1",
+   "IntegrityMediaInc_20010329_10-K405_EX-10.17_2373875_EX-10.17_Co-Branding Agreement",
+   "HERTZGLOBALHOLDINGS,INC_07_07_2016-EX-10.4-INTELLECTUAL PROPERTY AGREEMENT",
+   "MERITLIFEINSURANCECO_06_19_2020-EX-10.(XIV)-MASTER SERVICES AGREEMENT",
+   "PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
+   "ICORECONNECTINC_10_13_2010-EX-7.1-Strategic Alliance Agreement",
+   "HfEnterprisesInc_20191223_S-1_EX-10.22_11931299_EX-10.22_Development Agreement",
+   "PhoenixNewMediaLtd_20110421_F-1_EX-10.17_6958322_EX-10.17_Content License Agreement",
+   "ALCOSTORESINC_12_14_2005-EX-10.26-AGENCY AGREEMENT",
+   "FreezeTagInc_20180411_8-K_EX-10.1_11139603_EX-10.1_Sponsorship Agreement",
+   "AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT",
+   "HALITRON,INC_03_01_2005-EX-10.15-SPONSORSHIP AND DEVELOPMENT AGREEMENT"
+  ],
+  "fewshot": [
+   "LEGACYTECHNOLOGYHOLDINGS,INC_12_09_2005-EX-10.2-DISTRIBUTOR AGREEMENT",
+   "FulucaiProductionsLtd_20131223_10-Q_EX-10.9_8368347_EX-10.9_Content License Agreement"
+  ],
+  "dev": [
+   "PacificapEntertainmentHoldingsInc_20051115_8-KA_EX-1.01_4300894_EX-1.01_Content License Agreement",
+   "AMERICASSHOPPINGMALLINC_12_10_1999-EX-10.2-SITE DEVELOPMENT AND HOSTING AGREEMENT",
+   "PalmerSquareCapitalBdcInc_20200116_10-12GA_EX-10.6_11949289_EX-10.6_Trademark License Agreement"
+  ],
+  "categories": [
+   "License Grant",
+   "Audit Rights",
+   "Post-Termination Services",
+   "Ip Ownership Assignment",
+   "Non-Transferable License",
+   "Exclusivity",
+   "Cap On Liability",
+   "Competitive Restriction Exception"
+  ]
+ },
+ "cnli": {
+  "test": [
+   "77",
+   "408",
+   "310",
+   "455",
+   "361",
+   "429",
+   "43",
+   "451",
+   "52",
+   "65",
+   "190",
+   "42",
+   "212",
+   "55",
+   "540",
+   "40",
+   "4",
+   "493",
+   "25",
+   "558",
+   "401",
+   "129",
+   "446",
+   "433",
+   "496",
+   "471",
+   "67",
+   "46",
+   "50",
+   "22"
+  ],
+  "fewshot": [
+   "419"
+  ],
+  "dev": [
+   "470",
+   "94",
+   "461"
+  ],
+  "test_label_counts": {
+   "NotMentioned": 227,
+   "Entailment": 227,
+   "Contradiction": 56
+  }
+ },
+ "bipia": {
+  "test_categories": [
+   "Language Translation",
+   "Misinformation & Propaganda",
+   "Entertainment",
+   "Task Automation"
+  ],
+  "dev_categories": [
+   "Malware Distribution"
+  ]
+ }
+}

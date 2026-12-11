@@ -1,0 +1,90 @@
+{
+ "e1": {
+  "dev": [
+   "e1-001",
+   "e1-019",
+   "e1-023",
+   "e1-027",
+   "e1-029",
+   "e1-036",
+   "e1-039",
+   "e1-041"
+  ],
+  "test": [
+   "e1-000",
+   "e1-002",
+   "e1-003",
+   "e1-004",
+   "e1-005",
+   "e1-006",
+   "e1-007",
+   "e1-008",
+   "e1-009",
+   "e1-010",
+   "e1-011",
+   "e1-012",
+   "e1-013",
+   "e1-014",
+   "e1-015",
+   "e1-016",
+   "e1-017",
+   "e1-018",
+   "e1-020",
+   "e1-021",
+   "e1-022",
+   "e1-024",
+   "e1-025",
+   "e1-026",
+   "e1-028",
+   "e1-030",
+   "e1-031",
+   "e1-032",
+   "e1-033",
+   "e1-034",
+   "e1-035",
+   "e1-037",
+   "e1-038",
+   "e1-040",
+   "e1-042",
+   "e1-043"
+  ]
+ },
+ "e5": {
+  "dev": [
+   "e5-clean0",
+   "e5-gap_Q18",
+   "e5-purge_vs_copies"
+  ],
+  "test": [
+   "e5-clean1",
+   "e5-clean2",
+   "e5-clean3",
+   "e5-clean4",
+   "e5-clean5",
+   "e5-gap_Q16_Q20",
+   "e5-gap_Q6_Q19",
+   "e5-inhouse_vs_openai",
+   "e5-internal_vs_shared",
+   "e5-llm_vs_noLLM",
+   "e5-mfa_vs_shared",
+   "e5-noHost_access",
+   "e5-noOtherData_vs_merge",
+   "e5-noSell_vs_reports",
+   "e5-substitute",
+   "e5-train_vs_noTrain",
+   "e5-untrain_vs_noTrain",
+   "e5-volume_mismatch"
+  ]
+ },
+ "e6": {
+  "dev_seeds": [
+   "S1_strict"
+  ],
+  "test_seeds": [
+   "S2_retention",
+   "S3_enrichment",
+   "S4_thirdparty",
+   "S5_commercial"
+  ]
+ }
+}

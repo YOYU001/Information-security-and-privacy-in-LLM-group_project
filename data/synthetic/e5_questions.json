@@ -1,0 +1,23 @@
+{
+ "Q1": "Will the licensed data be used in any AI or machine-learning system?",
+ "Q2": "What type of AI system will use the data (e.g., predictive model, LLM, recommender)?",
+ "Q3": "Is the AI system built in-house or provided by a third party?",
+ "Q4": "Which model(s) or vendor platform(s) will be used?",
+ "Q5": "Is the model hosted by a third party? If so, who?",
+ "Q6": "Will the third-party host have access to, or rights to use, the data?",
+ "Q7": "How much of the data will be ingested, and how often?",
+ "Q8": "Will the data be used to develop, train, fine-tune or enhance a model?",
+ "Q9": "Describe all intended uses of the data.",
+ "Q10": "Will any third party have access to the model's outputs?",
+ "Q11": "Will the model itself be commercialized or licensed to others?",
+ "Q12": "Describe the outputs the AI system will produce.",
+ "Q13": "Will other data sources be combined with our data in the same model?",
+ "Q14": "Will outputs derived from the data be commercialized?",
+ "Q15": "Will outputs be shared with or displayed to other parties?",
+ "Q16": "Could the outputs be reverse-engineered to recover the underlying data?",
+ "Q17": "Could the outputs act as a functional substitute for our data product?",
+ "Q18": "Will the data be purged after the license ends? How will this be verified?",
+ "Q19": "Can the model be 'untrained' or have the data's influence removed after the license ends?",
+ "Q20": "Will any copies, replicas or derived datasets remain after termination?",
+ "Q21": "What controls protect the data and model from unauthorized access?"
+}
