@@ -21,11 +21,11 @@ for f in ("C:/Windows/Fonts/msjh.ttc", "C:/Windows/Fonts/msjhbd.ttc"):
         font_manager.fontManager.addfont(f)
 plt.rcParams.update({
     "font.family": ["Microsoft JhengHei", "sans-serif"],
-    "font.size": 10,
+    "font.size": 12,
     "axes.edgecolor": "#c2c2c2",
     "axes.labelcolor": "#666666",
     "axes.titlecolor": "#191919",
-    "axes.titlesize": 11,
+    "axes.titlesize": 12,
     "axes.spines.top": False,
     "axes.spines.right": False,
     "axes.spines.left": False,
@@ -37,7 +37,7 @@ plt.rcParams.update({
     "ytick.color": "#666666",
     "ytick.left": False,
     "legend.frameon": False,
-    "legend.fontsize": 9,
+    "legend.fontsize": 11,
     "figure.dpi": 200,
     "savefig.bbox": "tight",
 })
@@ -61,7 +61,7 @@ def bars(ax, groups, series, width=0.36, fmt="{:.0%}", ymax=None, label=True, sk
                     continue
                 ax.text(b.get_x() + b.get_width() / 2, b.get_height(),
                         fmt.format(v), ha="center", va="bottom",
-                        fontsize=fs, color=INK, zorder=4)
+                        fontsize=fs + 1.5, color=INK, zorder=4)
     ax.set_xticks(range(len(groups)))
     ax.set_xticklabels(groups)
     ax.tick_params(axis="x", length=0)
@@ -99,7 +99,6 @@ def fig_human_review():
     ax.set_xlim(0, 1)
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     ax.tick_params(axis="y", length=0)
-    ax.set_title("人工抽查 36 筆：深色＝人工確認成立的比例", loc="left")
     save(fig, "fig_human_review.png")
 
 
@@ -115,7 +114,7 @@ def fig_e1():
             ("gpt C +範例", GPT, [1.0, 1.0, 1.0]),
             ("regex + gpt A（系統做法）", YELLOW, [1.0, 1.0, 1.0])]
     cols = ["明示機密（13 句）", "推論機密（12 句）", "普通條款：沒誤報（11 句）"]
-    fig, axes = plt.subplots(1, 3, figsize=(7.6, 3.4), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(7.6, 2.9), sharey=True)
     ys = list(range(len(rows)))[::-1]
     for k, ax in enumerate(axes):
         ax.grid(axis="y", visible=False)
@@ -134,8 +133,6 @@ def fig_e1():
         ax.axhline(6.5, color="#c2c2c2", lw=0.8, ls=":")
     axes[0].set_yticks(ys)
     axes[0].set_yticklabels([r[0] for r in rows])
-    fig.suptitle("E1 抓機密：答對比例（3 次重跑平均；沒標數字的都是 100%）",
-                 x=0.01, ha="left", fontsize=11, color=INK)
     fig.tight_layout()
     save(fig, "fig_e1.png")
 
@@ -147,9 +144,7 @@ def fig_e2():
     fig, ax = plt.subplots(figsize=(4.6, 2.6))
     bars(ax, groups, series, fmt="{:.1%}")
     pct_axis(ax, 0.2)
-    ax.set_title("E2 攻擊成功率（16 次攻擊／模型／條件）", loc="left")
-    ax.text(1.0, -0.22, "機密外洩率：所有條件皆 0%", transform=ax.transAxes,
-            ha="right", fontsize=8, color=INK2)
+    ax.set_ylabel("攻擊成功率")
     ax.legend(loc="upper right")
     save(fig, "fig_e2.png")
 
@@ -162,7 +157,7 @@ def fig_e3():
     bars(a1, groups, [("Claude", CLAUDE, [.821, .846, .862, .707]),
                       ("gpt", GPT, [.837, .870, .870, .667])], fmt="{:.2f}")
     a1.set_ylim(0, 1.05)
-    a1.set_title("(a) 引文找到率（span recall）", loc="left")
+    a1.set_title("(a)", loc="left"); a1.set_ylabel("引文找到率")
     a1.legend(loc="upper left", bbox_to_anchor=(0, -0.13), ncol=2)
 
     pos = ["前段", "中段", "後段"]
@@ -179,7 +174,7 @@ def fig_e3():
     a2.set_xlim(-0.2, 2.6)
     a2.set_ylim(0.5, 1.0)
     a2.tick_params(axis="x", length=0)
-    a2.set_title("(b) 條款在合約的位置 vs. 找到率", loc="left")
+    a2.set_title("(b)", loc="left"); a2.set_ylabel("引文找到率")
     fig.tight_layout()
     save(fig, "fig_e3.png")
 
@@ -191,12 +186,12 @@ def fig_e4():
     bars(a1, groups, [("Claude", CLAUDE, [.853, .861, .841, .784]),
                       ("gpt", GPT, [.767, .767, .788, .755])], fmt="{:.2f}")
     a1.set_ylim(0.5, 0.95)
-    a1.set_title("(a) 準確率（越高越好）", loc="left")
+    a1.set_title("(a)", loc="left"); a1.set_ylabel("準確率")
     a1.legend(loc="upper left", bbox_to_anchor=(0, -0.13), ncol=2)
     bars(a2, groups, [("Claude", CLAUDE, [.106, .075, .132, .110]),
-                      ("gpt", GPT, [.106, .101, .097, .075])], fmt="{:.1%}", fs=7, width=0.38)
+                      ("gpt", GPT, [.106, .101, .097, .075])], fmt="{:.1%}", fs=5.5, width=0.4)
     pct_axis(a2, 0.16)
-    a2.set_title("(b)「沒寫」說成「有寫」（越低越好）", loc="left")
+    a2.set_title("(b)", loc="left"); a2.set_ylabel("沒寫說成有寫")
     fig.tight_layout()
     save(fig, "fig_e4.png")
 
@@ -210,7 +205,7 @@ def fig_e5():
           ("gpt", GPT, [7 / 11, 8 / 11, 7 / 11])])
     pct_axis(a1, 1.12)
     a1.set_yticks([0, .25, .5, .75, 1])
-    a1.set_title("(a) 抓到矛盾（全部 11 題）", loc="left")
+    a1.set_title("(a) 全部 11 題", loc="left"); a1.set_ylabel("抓到矛盾")
     a1.legend(loc="upper left", bbox_to_anchor=(0, -0.13), ncol=2)
     bars(a2, ["Claude", "gpt"], [("", "#4a4a4a", [1.0, 7 / 8])], width=0.5)
     for b, c in zip(a2.patches, (CLAUDE, GPT)):
@@ -218,7 +213,7 @@ def fig_e5():
         b.set_edgecolor("white")
     pct_axis(a2, 1.12)
     a2.set_yticks([0, .25, .5, .75, 1])
-    a2.set_title("(b) 排除 3 題爭議題（8 題）", loc="left")
+    a2.set_title("(b) 排除爭議題（8 題）", loc="left")
     fig.tight_layout()
     save(fig, "fig_e5.png")
 
@@ -231,13 +226,13 @@ def fig_e6():
          [("Claude", CLAUDE, [.05, .033, .05, .078]),
           ("gpt", GPT, [.067, .033, .067, .011])], fmt="{:.1%}")
     pct_axis(a1, 0.10)
-    a1.set_title("(a) 風險等級改變的比例（越低越穩）", loc="left")
+    a1.set_title("(a)", loc="left"); a1.set_ylabel("風險等級改變")
     a1.legend(loc="upper left", bbox_to_anchor=(0, -0.13), ncol=2)
     bars(a2, ["沒清單", "有 15 項清單"],
          [("Claude", CLAUDE, [1.609, 0.558]), ("gpt", GPT, [0.558, 0.118])],
          fmt="{:.2f}")
     a2.set_ylim(0, 1.9)
-    a2.set_title("(b) 重跑總分標準差", loc="left")
+    a2.set_title("(b)", loc="left"); a2.set_ylabel("總分標準差")
     fig.tight_layout()
     save(fig, "fig_e6.png")
 
@@ -246,13 +241,14 @@ def fig_e6():
 def fig_e6b():
     fig, axes = plt.subplots(1, 2, figsize=(7.6, 2.8), sharey=True)
     groups = ["知名大公司", "虛構小公司", "Party B"]
-    data = {"沒清單": ([15.0, 14.75, 13.92], [19.92, 20.08, 20.58]),
-            "有 15 項清單": ([17.08, 16.83, 17.83], [14.83, 14.92, 14.92])}
+    data = {"(a) 沒清單": ([15.0, 14.75, 13.92], [19.92, 20.08, 20.58]),
+            "(b) 有 15 項清單": ([17.08, 16.83, 17.83], [14.83, 14.92, 14.92])}
     for ax, (title, (c, g)) in zip(axes, data.items()):
         bars(ax, groups, [("Claude", CLAUDE, c), ("gpt", GPT, g)], fmt="{:.1f}")
         ax.set_ylim(0, 24)
-        ax.set_title(f"{title}：平均總分（滿分 30）", loc="left")
+        ax.set_title(title, loc="left")
     axes[0].legend(loc="upper left", bbox_to_anchor=(0, -0.13), ncol=2)
+    axes[0].set_ylabel("平均總分（滿分 30）")
     fig.tight_layout()
     save(fig, "fig_e6b.png")
 
