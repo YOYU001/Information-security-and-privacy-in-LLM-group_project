@@ -1079,3 +1079,7 @@ time,model,tag,input,cache_write,cache_read,output,cost_usd
 2026-12-11T13:58:25,gpt-6.2-sol,batch-mem,161,0,0,126,0.000791
 2026-12-12T20:52:21,gpt-6.2-sol,review-screen,4602,0,0,2530,0.034504
 2026-12-12T20:52:39,gpt-6.2-sol,review,5087,0,0,1526,0.025434
+2026-12-12T21:00:51,gpt-6.2-sol,review-screen,4915,0,0,2456,0.034390
+2026-12-12T21:01:08,gpt-6.2-sol,review,5350,0,0,1408,0.024780
+2026-12-12T21:01:34,claude-opus-5-5,review-screen,758,6975,0,3118,0.100267
+2026-12-12T21:02:11,claude-opus-5-5,review,1198,7321,0,4189,0.125177

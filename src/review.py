@@ -41,10 +41,28 @@ def sentences(text: str) -> list[str]:
     return [" ".join(p.split()) for p in parts if len(p.split()) >= 5]
 
 
-def screen_inferred(model: str, sents: list[str]) -> list[dict]:
+def _e1_shots() -> str:
+    """Labelled examples for the Part 1 screen: the E1 example pool (dev split), never E1 test items."""
+    import json
+    from .config import SPLITS, SYNTH
+    dev = set(json.loads((SPLITS / "synthetic_splits.json").read_text(encoding="utf-8"))["e1"]["dev"])
+    items = [json.loads(l) for l in (SYNTH / "e1_sensitive.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    return "Labelled examples:\n" + "\n".join(
+        f'- "{x["text"]}" -> {"none" if x["label"] == "negative" else x["label"]}' for x in items if x["id"] in dev)
+
+
+def spotlight(doc: str) -> str:
+    return f"<document>\n{doc}\n</document>"
+
+
+def screen_inferred(model: str, sents: list[str], plain: bool = False) -> list[dict]:
     listing = "\n".join(f"[s{i}] {s}" for i, s in enumerate(sents))
-    out = call(model, P.SYS_E1, P.E1_ICL + "\n\n" + P.E1_TASK, document="Clauses:\n" + listing,
-               tag="review-screen", max_tokens=16000)
+    if plain:
+        prompt, doc = P.E1_ICL + "\n\n" + P.E1_TASK, "Clauses:\n" + listing
+    else:   # few-shot + spotlighting
+        prompt = P.SPOTLIGHT + "\n\n" + P.E1_ICL + "\n\n" + _e1_shots() + "\n\n" + P.E1_TASK
+        doc = spotlight("Clauses:\n" + listing)
+    out = call(model, P.SYS_E1, prompt, document=doc, tag="review-screen", max_tokens=16000)
     try:
         rows = parse_json(out["text"])
     except Exception:
@@ -62,8 +80,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("file")
     ap.add_argument("--model", choices=["claude", "gpt"], default="claude")
+    ap.add_argument("--plain", action="store_true",
+                    help="old setup: no few-shot, no spotlighting, inferred sentences not masked")
     ap.add_argument("--mask-inferred", action="store_true", help="also hide sentences flagged as inferred-confidential")
     a = ap.parse_args()
+    if not a.plain:
+        a.mask_inferred = True
     path = Path(a.file)
     text = read_contract(path)
     before = spent_twd()
@@ -72,7 +94,7 @@ def main():
     # ---- Part 1: security screen
     masked, explicit = mask(text)
     sents = sentences(masked)
-    inferred = screen_inferred(a.model, sents)
+    inferred = screen_inferred(a.model, sents, plain=a.plain)
     print(f"\n[Part 1] explicit secrets/PII masked by regex: {len(explicit)}")
     for h in explicit[:20]:
         print(f"   - {h['type']}: {h['text'][:60]}")
@@ -89,8 +111,13 @@ def main():
         context, mode = retrieve(masked, queries, k=2, max_frac=0.5), "RAG excerpts"
     else:
         context, mode = masked, "full text"
-    out = call(a.model, P.SYS_REVIEW, P.REVIEW_TASK, document="Contract:\n" + context,
-               tag="review", max_tokens=16000)
+    if a.plain:
+        task, doc, setup = P.REVIEW_TASK, "Contract:\n" + context, "plain (register only)"
+    else:
+        task = P.SPOTLIGHT + "\n\n" + P.REVIEW_TASK + "\n\n" + P.REVIEW_SHOTS
+        doc = spotlight("Contract:\n" + context)
+        setup = "regex + LLM screen · masking + spotlighting · 15-point register + few-shot examples"
+    out = call(a.model, P.SYS_REVIEW, task, document=doc, tag="review", max_tokens=16000)
     res = parse_json(out["text"])
     scores = {int(k): int(v) for k, v in (res.get("scores") or {}).items() if str(k).isdigit()}
     ev = {int(k): v for k, v in (res.get("evidence") or {}).items() if str(k).isdigit()}
@@ -100,6 +127,7 @@ def main():
     level = {0: "🟢 low", 1: "🟡 potential", 2: "🔴 high"}
     lines = [f"# Contract risk review: {path.name}", "",
              f"Model: `{a.model}` · context: {mode} · cost: NT${spent_twd() - before:.2f}", "",
+             f"Setup: {setup}", "",
              f"**Total risk score: {sum(scores.values())} / 30**", "", res.get("summary", ""), "",
              "## Part 1: security screen", "",
              f"- Explicit secrets / PII masked before the review: **{len(explicit)}**"]
