@@ -10,6 +10,8 @@ No model was trained; everything uses off-the-shelf models through their APIs.*
 **Total cost: about NT$590 (~US$18) for 900+ API calls**, kept under a NT$1,000 budget with on-disk caching,
 the Batch API (50% off) and per-call cost logging.
 
+📄 **Full report (PDF):** [English](report/report_en.pdf) · [Traditional Chinese (original)](report/report_zh.pdf)
+
 ### Highlights
 
 - **A working tool, not only a benchmark**: `python -m src.review contract.pdf` screens a contract for secrets,
@@ -265,6 +267,7 @@ src/
 data/               risk register, contract template, synthetic and processed data
 results/metrics/    scored results per experiment
 reports/            review-tool outputs for the public template
+report/report_en.pdf    full report (English); report_zh.pdf is the Chinese original
 report/figure_English/  result charts
 ```
 

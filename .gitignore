@@ -6,6 +6,8 @@
 # --- Private course / company materials (repo is PUBLIC: never commit) ---
 *.pdf
 !data/contract_template/*.pdf
+!report/report_en.pdf
+!report/report_zh.pdf
 *.docx
 *.doc
 classmate_draft.md
