@@ -4,7 +4,8 @@ Usage (from .claude/settings.json):
     python .claude/hooks/session_guard.py prompt   # UserPromptSubmit
     python .claude/hooks/session_guard.py stop     # Stop
 
-- prompt: if the user's prompt contains the interrupt keyword "小插播",
+- prompt: if the user's prompt contains the interrupt keyword (Chinese for "quick interruption", kept as the
+  literal trigger the user types),
   inject context telling Claude to drop current work and handle that message first.
   Also warns when context usage passes the threshold.
 - stop: warns the user (systemMessage) when context usage passes the threshold.
@@ -16,7 +17,7 @@ import json
 import os
 import sys
 
-INTERRUPT_KEYWORD = "小插播"
+INTERRUPT_KEYWORD = "小插播"  # the user's interrupt keyword ("quick interruption" in Chinese)
 WINDOW = int(os.environ.get("CLAUDE_CONTEXT_WINDOW", "1000000"))
 THRESHOLD = float(os.environ.get("CLAUDE_COMPACT_THRESHOLD", "0.5"))
 
@@ -45,8 +46,8 @@ def compact_warning(data):
     if used is None or used < WINDOW * THRESHOLD:
         return None
     pct = used / WINDOW * 100
-    return (f"⚠️ Context 已使用約 {pct:.0f}%（{used:,} / {WINDOW:,} tokens），"
-            f"超過 {THRESHOLD:.0%}，建議執行 /compact。")
+    return (f"⚠️ Context is about {pct:.0f}% used ({used:,} / {WINDOW:,} tokens), "
+            f"over {THRESHOLD:.0%}; consider running /compact.")
 
 
 def main():
@@ -62,11 +63,12 @@ def main():
         ctx = []
         if INTERRUPT_KEYWORD in (data.get("prompt") or ""):
             ctx.append(
-                "【小插播】使用者發出插播指令：立即停止目前進行中的工作，"
-                "先完整閱讀這則最新訊息並優先執行它；完成後再向使用者確認是否回到原本的工作。"
+                "[Interrupt] The user sent the interrupt keyword: stop the current work right away, "
+                "read this latest message in full and carry it out first; then ask the user "
+                "whether to resume the previous task."
             )
         if warn:
-            ctx.append("提醒使用者：" + warn)
+            ctx.append("Remind the user: " + warn)
             out["systemMessage"] = warn
         if ctx:
             out["hookSpecificOutput"] = {
