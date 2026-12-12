@@ -255,7 +255,7 @@ def fig_e6b():
 
 # 4.9 contamination ---------------------------------------------------------
 def fig_mem():
-    fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.6), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.8, 3.3), sharey=True)
     data = {"CUAD": ([49, 29], [43, 29]), "ContractNLI": ([66, 53], [46, 37])}
     for ax, (title, (real, base)) in zip(axes, data.items()):
         xs = range(2)
@@ -272,10 +272,14 @@ def fig_mem():
         ax.set_title(title, loc="left")
     axes[0].set_ylabel("相似度（0–100）")
     from matplotlib.patches import Patch
-    axes[1].legend([Patch(color="#6a6a6a"), Patch(color=LIGHT)],
-                   ["背出的下一段（顏色＝模型）", "基準：不相關合約"],
-                   loc="upper right", fontsize=8)
-    fig.tight_layout()
+    from matplotlib.legend_handler import HandlerTuple
+    fig.legend([(Patch(color=CLAUDE), Patch(color=GPT)), Patch(color=LIGHT),
+                Patch(color=CLAUDE), Patch(color=GPT)],
+               ["彩色長條：模型寫出的下一段與真正下一段的相似度", "灰色長條：基準（不相關合約）",
+                "Claude", "gpt"],
+               handler_map={tuple: HandlerTuple(ndivide=None, pad=0)},
+               loc="lower left", bbox_to_anchor=(0.02, -0.02), ncol=2, fontsize=9)
+    fig.tight_layout(rect=(0, 0.2, 1, 1))
     save(fig, "fig_mem.png")
 
 
