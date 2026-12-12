@@ -5,6 +5,7 @@
 
 # --- Private course / company materials (repo is PUBLIC: never commit) ---
 *.pdf
+!data/contract_template/*.pdf
 *.docx
 *.doc
 classmate_draft.md
@@ -33,7 +34,3 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 
-# Processed copies of third-party datasets (rebuild with: python -m src.data_prep)
-data/processed/
-# Contract texts derived from the public template (rebuild with: python -m src.make_synthetic)
-data/synthetic/contracts/

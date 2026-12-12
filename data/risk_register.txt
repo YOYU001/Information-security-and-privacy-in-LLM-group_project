@@ -1,0 +1,22 @@
+RISK REGISTER (score every risk 0 = not present / mitigated, 1 = potential risk, 2 = high risk)
+AI risks
+ 1 AI Retains Learned Data - the partner's AI keeps encoding the data after the contract ends.
+ 2 Third-Party LLM Passthrough - data reaches outside AI platforms the provider does not control.
+ 3 Model Inversion - attackers could reverse-engineer the data from model outputs.
+ 4 Model Extraction - competitors could clone a partner model built on the data.
+ 5 Prompt Injection - malicious inputs mixed into training/inputs make the model expose or misuse the data.
+ 6 Repackaging as Partner's Product - the partner resells the data or its outputs as its own competing product.
+ 7 IP Ownership Enforceability - the partner claims AI-generated insights from the data as its own IP.
+Non-AI risks
+ 8 Unauthorized Purpose Use - the data is used beyond the agreed scope.
+ 9 Unauthorized Internal Spread - data spreads inside the partner's organization without approval.
+10 Data Hoarding / Over-Retention - the partner keeps the data longer than allowed.
+11 Derivative Product Creation - the partner builds a competing product on the data.
+12 Accountability Gap - no visibility into who accessed the data or when.
+13 Threshold / Volume Abuse - the partner over-extracts data for bulk scraping or resale.
+14 Silent Contract Breach - the partner could break the contract without the provider knowing (e.g., no audit rights).
+Other
+15 Competitor Comparison - the data is shown publicly next to a competitor's product.
+
+DATA SHARING PRINCIPLES: purpose limitation, data minimization, storage limitation,
+accountability (audit/logging), security of processing, and transparency about third parties.
